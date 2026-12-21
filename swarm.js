@@ -1,23 +1,19 @@
-/* Noon's page, built in front of you by a swarm of agent cursors.
+/* Noon's page, built in front of you.
 
    The page is plain HTML (so search engines and no-JS visitors get it whole);
-   this script marks every visible piece as a layer and hides it. Agents, each
-   a cursor in one of the theme's colours, arrive in small packs, claim a layer
-   near them, travel to it, drag out a wireframe in their own colour with
-   corner handles and a size tag, and fill it in: text is typed out,
-   buttons and images get a placeholder first, blocks resolve from a blur. An
-   agent with nothing to build in view fades out where it is, and fades back
-   in when it heads for the next layer; once the page is built they are all
-   gone and the canvas is removed. The page never scrolls by itself; the
-   logo and tagline are drawn first, and the build runs at 4×. With Reduce
-   Motion the page is simply shown. */
+   this script marks every visible piece as a layer and hides it. A few agents,
+   which are never drawn themselves, each claim a layer near them, drag out a
+   wireframe in their own colour with corner handles and a size tag, and fill
+   it in: text is typed out, buttons and images get a placeholder first, blocks
+   resolve from a blur. Once the page is built the canvas is removed. The page
+   never scrolls by itself; the logo and tagline are drawn first, and the build
+   runs at 4×. With Reduce Motion the page is simply shown. */
 (() => {
 "use strict";
 
 const PALETTE = ["#7daea3", "#d3869b", "#a9b665", "#d8a657", "#e78a4e", "#ebdbb2"]; // aqua, pink, green, amber, orange, cream
 const RED = "#ea6962";     // measures: the theme's red
 const INK = "#0f0e0c";
-const NAMES = ["Claude Code", "Codex"];
 
 // What counts as a layer, in the order it is matched. Kinds: text is typed
 // character by character; button and image get a placeholder; block resolves
@@ -49,7 +45,6 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (xs) => xs[Math.floor(Math.random() * xs.length)];
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const turn = (to, from) => Math.atan2(Math.sin(to - from), Math.cos(to - from)); // the short way round, in -π..π
 
 /* ── boot ────────────────────────────────────────────────────────── */
 
@@ -103,7 +98,7 @@ function wrapChars(el) {
   for (const node of nodes) {
     if (!node.nodeValue.trim()) continue;
     // Words this device doesn't show ("Click" on a phone) aren't typed: their
-    // spans would have no position for the cursor to follow.
+    // spans would have no position for the agent to follow.
     if (!node.parentElement.getClientRects().length) continue;
     const frag = document.createDocumentFragment();
     for (const ch of node.nodeValue) {
@@ -161,26 +156,14 @@ function start(main) {
     return { x: p[0] + scrollX, y: p[1] + scrollY };
   }
   function makeAgents() {
-    const n = clamp(Math.round((innerWidth * innerHeight) / 105000), 6, 14);
-    const list = [];
-    let pack = 0;
-    while (list.length < n) {
-      const size = Math.min(pick([1, 1, 2, 2, 3, 4]), n - list.length);
-      const color = PALETTE[pack % PALETTE.length];
-      let leader = null;
-      for (let i = 0; i < size; i++) {
-        const p = spawnPoint();
-        const a = {
-          id: list.length, name: `${NAMES[list.length % 2]} ${list.length + 1}`, color, pack, rank: i,
-          leader, x: p.x, y: p.y, vx: 0, vy: 0, ang: 0, alpha: 0,
-          state: "idle", wait: rnd(0.2, 1.4), tx: p.x, ty: p.y, job: null, hist: [], alphaGoal: 1,
-        };
-        if (!leader) leader = a;
-        list.push(a);
-      }
-      pack++;
-    }
-    return list;
+    const n = clamp(Math.round((innerWidth * innerHeight) / 230000), 3, 6);
+    return Array.from({ length: n }, (_, i) => {
+      const p = spawnPoint();
+      return {
+        color: PALETTE[i % PALETTE.length], x: p.x, y: p.y, vx: 0, vy: 0,
+        state: "idle", wait: rnd(0.2, 1.4), tx: p.x, ty: p.y, job: null,
+      };
+    });
   }
   function spring(a, tx, ty, k, d, dt) {
     a.vx += ((tx - a.x) * k - a.vx * d) * dt;
@@ -279,35 +262,16 @@ function start(main) {
   /* one frame */
   function step(dt) {
     const jdt = dt * speed;
-    // Cursors that aren't working ride along with the viewport when the
-    // page is scrolled, so they stay in view; working ones stay on their layer.
+    // Agents that aren't working ride along with the viewport when the page is
+    // scrolled, so they stay near what is in view; working ones stay on their layer.
     const dy = scrollY - lastY;
     lastY = scrollY;
     if (dy) for (const a of agents) {
-      const busy = a.job || (a.leader && a.leader.job);
-      if (busy) continue;
+      if (a.job) continue;
       a.y += dy; a.ty += dy;
-      for (const h of a.hist) h.y += dy;
     }
     for (const a of agents) {
-      // Fade in when there is work; fade out where it is when there isn't.
-      const lead = a.leader || a;
-      a.alphaGoal = lead.state === "rest" ? 0 : 1;
-      a.alpha += clamp(a.alphaGoal - a.alpha, -dt * 3, dt * 4);
-
-      if (a.leader) {
-        if (lead.state === "rest") {
-          // Nothing to do: come to a stop while fading out.
-          spring(a, a.x, a.y, 40, 10, dt);
-        } else {
-          // Moving: trail the leader along its recent path.
-          const h = lead.hist;
-          const k = Math.min(h.length - 1, 7 * a.rank);
-          const p = h.length ? h[h.length - 1 - k] : lead;
-          const off = 10 * a.rank;
-          spring(a, p.x - off * 0.6, p.y + off * 0.4, 70, 12, dt);
-        }
-      } else if (a.state === "idle") {
+      if (a.state === "idle") {
         // Just finished (or just arrived): a beat, then the next layer, or rest.
         a.wait -= jdt;
         spring(a, a.tx, a.ty, 38, 9, jdt);
@@ -317,7 +281,7 @@ function start(main) {
           else { a.state = "rest"; a.wait = rnd(0.3, 0.7); }
         }
       } else if (a.state === "rest") {
-        // Hidden, riding along with the screen; check for work now and then.
+        // Nothing to build in view: check for work now and then.
         spring(a, a.x, a.y, 40, 10, dt);
         a.wait -= jdt;
         if (a.wait <= 0 && phase === "build") {
@@ -369,16 +333,6 @@ function start(main) {
           if (j.t >= 0.35) finishLayer(a);
         }
       }
-      // Pointers point where they go.
-      {
-        const sp = Math.hypot(a.vx, a.vy);
-        let goal = 0;
-        if (sp > 160) goal = turn(Math.atan2(a.vy, a.vx) + (3 * Math.PI) / 4, 0);
-        a.ang += turn(goal, a.ang) * Math.min(1, dt * 10);
-        a.ang = turn(a.ang, 0); // keep it in -π..π
-      }
-      a.hist.push({ x: a.x, y: a.y });
-      if (a.hist.length > 40) a.hist.shift();
     }
 
     for (let i = frames.length - 1; i >= 0; i--) {
@@ -390,27 +344,6 @@ function start(main) {
   }
 
   /* drawing */
-  function drawArrow(x, y, ang, color, alpha) {
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.translate(x, y);
-    ctx.rotate(ang);
-    ctx.scale(1.15, 1.15);
-    ctx.shadowColor = "rgba(0,0,0,0.55)";
-    ctx.shadowBlur = 4;
-    ctx.shadowOffsetY = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(0, 0); ctx.lineTo(0, 16); ctx.lineTo(4.2, 12.3); ctx.lineTo(7, 18.4); ctx.lineTo(9.7, 17.1); ctx.lineTo(6.9, 11.3); ctx.lineTo(12, 11.3);
-    ctx.closePath();
-    ctx.fillStyle = color;
-    ctx.strokeStyle = "rgba(11,10,8,0.9)";
-    ctx.lineWidth = 1.3;
-    ctx.lineJoin = "round";
-    ctx.fill();
-    ctx.shadowColor = "transparent";
-    ctx.stroke();
-    ctx.restore();
-  }
   function chip(x, y, text, bg, fg, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -476,10 +409,6 @@ function start(main) {
       chip(x + 6, (y0 + y1) / 2 - 7, `${Math.round(y1 - y0)}`, RED, INK, 1);
       ctx.restore();
     }
-    for (const a of agents) {
-      if (a.alpha <= 0 || !onScreen(a.x, a.y, 1, 1)) continue;
-      drawArrow(a.x, a.y, a.ang, a.color, a.alpha);
-    }
   }
 
   let ticks = 0;
@@ -488,7 +417,7 @@ function start(main) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     // Small fixed steps: at 4× a whole frame is too big a step for the springs
-    // on a slow or power-saving screen (30 frames a second), and cursors would
+    // on a slow or power-saving screen (30 frames a second), and agents would
     // overshoot for ever instead of arriving.
     const n = Math.max(1, Math.ceil(dt * 120));
     for (let i = 0; i < n; i++) step(dt / n);
@@ -496,10 +425,9 @@ function start(main) {
     if (phase === "done" && gone()) { finish(); return; }
     raf = requestAnimationFrame(loop);
   }
-  // Built, and every cursor faded out: nothing left to draw.
+  // Built, and every guide faded out: nothing left to draw.
   function gone() {
-    if (frames.length || phs.length || measures.length) return false;
-    return agents.every((a) => a.alpha === 0);
+    return !frames.length && !phs.length && !measures.length;
   }
   // The build is over: take the canvas and its listeners away.
   function finish() {
