@@ -24,6 +24,8 @@ Pages from this repository's `main` branch.
   JavaScript the tagline simply reads in full.
 - `blog/`: the blog, "Design notes" (below). `blog/blog.css` is its reading
   layout on top of `style.css`'s tokens; `blog/feed.xml` is its Atom feed.
+- `privacy/`: the privacy policy, linked from every footer and from Noon for
+  iPhone. Change its date with its words.
 - `atlas/`, `beta/`: redirects from old addresses to the home page.
 - `404.html`: shown for any other old address.
 

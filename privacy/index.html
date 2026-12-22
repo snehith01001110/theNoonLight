@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0e0c">
+<meta name="color-scheme" content="dark">
+<title>Privacy · Noon</title>
+<meta name="description" content="What Noon for Mac and Noon for iPhone keep, send and share: no accounts, no analytics, no ads.">
+<link rel="canonical" href="https://thenoonlight.com/privacy/">
+<meta property="og:site_name" content="Noon">
+<meta property="og:title" content="Privacy · Noon">
+<meta property="og:description" content="What Noon for Mac and Noon for iPhone keep, send and share.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thenoonlight.com/privacy/">
+<meta property="og:image" content="https://thenoonlight.com/og.png?v=4">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css?v=12">
+<link rel="stylesheet" href="/blog/blog.css?v=2">
+</head>
+<body>
+<div class="wrap blog">
+  <header class="blog-head">
+    <a class="home" href="/"><img src="/logo.svg" alt="Noon" width="97" height="22"></a>
+    <nav><a href="/blog/">Blog</a><a href="/">Download</a><a href="https://github.com/snehith01001110/noon">Source</a></nav>
+  </header>
+
+  <main>
+    <h1>Privacy</h1>
+    <p class="standfirst">Noon has no accounts, analytics or ads. Your code, tasks and terminals stay on your computers and the iPhones you pair. This page covers Noon for Mac, Noon for iPhone and this website.</p>
+    <p class="byline"><span>Last changed <time datetime="2026-12-21">December 21, 2026</time></span></p>
+
+    <article class="prose">
+      <h2 id="mac">Noon for Mac</h2>
+      <ul>
+        <li><strong>What it keeps:</strong> your projects, tasks, drafts, terminal output and a record of what it did, on your Mac. For tasks on another computer over SSH, it keeps them there. To erase what is on your Mac, choose Noon → Remove All Noon Data….</li>
+        <li><strong>Updates:</strong> once a day it downloads a list of releases from GitHub, which sees your IP address as with any download. You can turn this off in Settings.</li>
+        <li><strong>Feedback and crash reports:</strong> sent only when you press Send, by email from your own mail app. You can look at what is attached first.</li>
+        <li><strong>The agents you run:</strong> Claude Code, Codex and other agents may send your prompts and code to their own providers, under those providers’ terms. Noon doesn’t control that.</li>
+      </ul>
+
+      <h2 id="iphone">Noon for iPhone</h2>
+      <p>The app shows the tasks and terminals of a Mac you pair it with, and sends what you type to it.</p>
+      <ul>
+        <li><strong>What it keeps:</strong> its own key and the pairing with your Mac, in the iPhone’s Keychain on that device only, and your text size.</li>
+        <li><strong>Camera:</strong> used only to scan the pairing code. No picture is saved or sent.</li>
+        <li><strong>Local network:</strong> used to reach your Mac directly when both are on the same network.</li>
+        <li><strong>Clipboard:</strong> read when you paste, and written when you copy from a terminal.</li>
+      </ul>
+
+      <h2 id="relay">The connection between them</h2>
+      <p>The iPhone and the Mac connect to each other directly when they can, and through a relay server when they can’t. The connection is encrypted from end to end, so a relay can’t read your tasks, terminals or typing.</p>
+      <p>Both devices stay connected to the relay so they can find each other. The relay can see their IP addresses, their device keys, when they connect and how much data passes. Unless you choose your own in Settings → iPhone, Noon uses public relays run by n0, the makers of the iroh networking software (<a href="https://docs.iroh.computer/concepts/security-privacy">what they say a relay can see</a>).</p>
+      <p>We don’t receive any of this from your devices or from n0.</p>
+
+      <h2 id="testflight">TestFlight</h2>
+      <p>If you test the iPhone app through TestFlight, Apple collects crash reports, usage information and the feedback you send, and shares them with us so we can fix problems. We use them for nothing else. Apple’s own terms cover what Apple keeps.</p>
+
+      <h2 id="website">This website</h2>
+      <p>It sets no cookies and runs no analytics. It’s hosted by GitHub Pages, and GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visitors’ IP addresses</a> for security.</p>
+
+      <h2 id="sharing">Sharing, and your choices</h2>
+      <p>We don’t sell your information or share it with anyone. The only things we receive are what you email us and what Apple passes on from TestFlight. To see or delete those, or to ask anything, write to the address at the bottom of this page.</p>
+      <p>If this page changes, the date at the top changes too, and earlier versions stay in the website’s <a href="https://github.com/snehith01001110/theNoonLight">public history</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="f-row">
+      <a href="mailto:snehithn5@gmail.com">snehithn5@gmail.com</a>
+      <a href="https://github.com/snehith01001110/noon-releases/issues">Issues</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/snehith01001110/noon">Source</a>
+      <a href="https://github.com/snehith01001110/noon/blob/main/LICENSE">License</a>
+      <a href="/privacy/">Privacy</a>
+      <span>© 2026 Snehith Nayak</span>
+    </div>
+    <p>This page sets no cookies, runs no analytics and loads nothing from other sites.</p>
+  </footer>
+</div>
+</body>
+</html>
