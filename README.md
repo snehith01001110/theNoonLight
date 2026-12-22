@@ -20,10 +20,8 @@ Pages from this repository's `main` branch.
   macOS fonts); after regenerating it, bump the `?v=` on `og:image` and
   `twitter:image`.
 - `robots.txt`, `sitemap.xml`: for search engines.
-- `swarm.js`, `swarm.css`: the build-in effect. It draws wireframes
-  over the page and fills each layer in, at 4×, following the page's scroll
-  until a visitor scrolls. The page is plain HTML underneath; with Reduce Motion
-  or no JavaScript it is simply shown.
+- `counter.js`: the tagline's agent counter. With Reduce Motion or no
+  JavaScript the tagline simply reads in full.
 - `blog/`: the blog, "Design notes" (below). `blog/blog.css` is its reading
   layout on top of `style.css`'s tokens; `blog/feed.xml` is its Atom feed.
 - `atlas/`, `beta/`: redirects from old addresses to the home page.

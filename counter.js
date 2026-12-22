@@ -3,8 +3,8 @@
    infinity sign that draws itself in, stroked like the logo.
 
    The page ships with the ∞ in place, so without script (or with reduced
-   motion) the tagline reads in full. Otherwise the ∞ is swapped for 2 before
-   the swarm types the line, and the count starts once the swarm has drawn it. */
+   motion) the tagline reads in full. Otherwise the ∞ is swapped for 2 and the
+   count starts shortly after the page loads. */
 
 "use strict";
 
@@ -56,7 +56,6 @@
     const t0 = performance.now();
     let i = 0; // index into at[] of the number showing
     const tick = (now) => {
-      // The swarm rewrites the line once typed, so look the box up each frame.
       const box = document.querySelector(SEL);
       if (!box) return;
       const t = now - t0;
@@ -110,10 +109,7 @@
     infMarkup = box.innerHTML.trim();
     box.textContent = "";
     box.appendChild(digit(String(START)));
-    // The swarm tells us when it has drawn a layer.
-    document.addEventListener("sw:built", (e) => { if (e.target.matches(".sub")) setTimeout(run, 300); });
-    // If the swarm never runs (it bails out, or fails), count anyway.
-    addEventListener("load", () => { if (!document.querySelector(".sw-layer")) setTimeout(run, 400); });
+    addEventListener("load", () => setTimeout(run, 400));
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
