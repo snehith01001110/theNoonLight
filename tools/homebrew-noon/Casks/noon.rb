@@ -1,6 +1,6 @@
 cask "noon" do
-  version "0.5.1"
-  sha256 "25d7e3603189e9d4b6da65f96de7170fe39e3e974dfb36650bc22083e0ba07d9"
+  version "0.6.0"
+  sha256 "ed544f2247147762da6949fa7661a9694ba439a45d9b40dfabaefb49e6f3d092"
 
   url "https://github.com/snehith01001110/noon-releases/releases/download/v#{version}/Noon.zip"
   name "Noon"
