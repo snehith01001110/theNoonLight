@@ -20,8 +20,8 @@ Pages from this repository's `main` branch.
   macOS fonts); after regenerating it, bump the `?v=` on `og:image` and
   `twitter:image`.
 - `robots.txt`, `sitemap.xml`: for search engines.
-- `swarm.js`, `swarm.css`: the build-in effect. Agent cursors draw wireframes
-  over the page and fill each layer in, at 4×, following the page's scroll
+- `swarm.js`, `swarm.css`: the build-in effect. It draws wireframes
+  over the page and fills each layer in, at 4×, following the page's scroll
   until a visitor scrolls. The page is plain HTML underneath; with Reduce Motion
   or no JavaScript it is simply shown.
 - `blog/`: the blog, "Design notes" (below). `blog/blog.css` is its reading

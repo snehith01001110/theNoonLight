@@ -1,6 +1,5 @@
-/* The home page, built in front of you by a swarm of agent cursors.
-   swarm.js hides each of the page's layers, and draws the cursors,
-   wireframes and guides on a canvas over it. The colours are the theme's. */
+/* The home page, built in front of you by swarm.js,
+   which hides each of the page's layers, and draws the wireframes and guides on a canvas over it. The colours are the theme's. */
 
 .sw-hold main.wrap { visibility: hidden; }
 
@@ -14,5 +13,5 @@
 .sw-ch.on { opacity: 1; animation: sw-key 0.3s var(--ease) both; }
 @keyframes sw-key { from { opacity: 0.15; filter: blur(3px); } }
 
-/* The canvas: cursors, wireframes, placeholders and measures, over the page. */
+/* The canvas: wireframes, placeholders and measures, over the page. */
 .sw-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; }
