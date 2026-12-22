@@ -44,7 +44,8 @@
       <h2 id="iphone">Noon for iPhone</h2>
       <p>The app shows the tasks and terminals of a Mac you pair it with, and sends what you type to it.</p>
       <ul>
-        <li><strong>What it keeps:</strong> its own key and the pairing with your Mac, in the iPhone’s Keychain on that device only, and your text size.</li>
+        <li><strong>What it keeps:</strong> its own key and the pairing with your Mac, in the iPhone’s Keychain on that device only, and your text size. It doesn’t save the tasks and terminals it shows.</li>
+        <li><strong>Removing it:</strong> Unpair This Mac, in the app’s menu, forgets the Mac and ends the app’s access from that iPhone. Remove the iPhone in Noon → Settings → iPhone on the Mac too. The app’s own key stays in the Keychain, and may stay after you delete the app; it opens nothing once the iPhone is removed on the Mac.</li>
         <li><strong>Camera:</strong> used only to scan the pairing code. No picture is saved or sent.</li>
         <li><strong>Local network:</strong> used to reach your Mac directly when both are on the same network.</li>
         <li><strong>Clipboard:</strong> read when you paste, and written when you copy from a terminal.</li>
@@ -52,7 +53,8 @@
 
       <h2 id="relay">The connection between them</h2>
       <p>The iPhone and the Mac connect to each other directly when they can, and through a relay server when they can’t. The connection is encrypted from end to end, so a relay can’t read your tasks, terminals or typing.</p>
-      <p>Both devices stay connected to the relay so they can find each other. The relay can see their IP addresses, their device keys, when they connect and how much data passes. Unless you choose your own in Settings → iPhone, Noon uses public relays run by n0, the makers of the iroh networking software (<a href="https://docs.iroh.computer/concepts/security-privacy">what they say a relay can see</a>).</p>
+      <p>To find each other, both connect to the relay, even when their traffic goes directly: the Mac while an iPhone is paired and Noon is open, the iPhone while the app is on screen. The relay can see their IP addresses, their device keys, when they connect and how much data passes. Unless you choose your own in Settings → iPhone, Noon uses public relays run by n0, the makers of the iroh networking software (<a href="https://docs.iroh.computer/concepts/security-privacy">what they say a relay can see</a>). To pick the nearest, the Mac contacts each of them once when you pair or change the relay.</p>
+      <p>While an iPhone is paired or being paired, Noon may ask your router to open a port so the two can connect directly. Only your paired iPhone, or one using your pairing code, is let in.</p>
       <p>We don’t receive any of this from your devices or from n0.</p>
 
       <h2 id="testflight">TestFlight</h2>
