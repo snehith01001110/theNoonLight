@@ -333,7 +333,7 @@ function render(view){
   section.querySelector('.panel').setAttribute('aria-labelledby',tab.id)
   const note=section.querySelector('.demo-note')
   note.textContent=caption(view)
-  if(view===phone) section.querySelector('h2').textContent=decision?'You’re caught up.':'One agent needs you.'
+  if(view===phone) section.querySelector('h2').textContent=decision?'You’re caught up.':'Your agent needs you.'
   const showReplay=decision && (mapView || view===phone)
   section.querySelector('.restart').hidden=!showReplay
   section.querySelector('.swap').hidden=!(mapView && compact.matches)
