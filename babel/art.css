@@ -1,0 +1,77 @@
+html,body{background:#2a251c}
+body.eclipse{color:#fffdf6;--gold:#ffe4b6;isolation:isolate}
+#painting,.veil{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+/* Mirror the existing camera path so it pans right toward the same figures. */
+#painting{transform:scaleX(-1);opacity:0;transition:opacity .35s ease}
+.veil{z-index:-1;background:linear-gradient(#150f09a1,transparent 26%,transparent 77%,#120c0663),#140d0617}
+.eclipse .sky:before,.eclipse .sky:after{display:none}
+.eclipse .sky{height:max(620px,100svh);background:radial-gradient(ellipse 76% 42% at 50% 52%,#160e08a6,transparent)}
+header,footer{color:#fffef8;text-shadow:0 1px 5px #180c06}
+.logo img{filter:brightness(1.4) drop-shadow(0 2px 4px #110b0555)}
+.eclipse .sky .intro{top:50%}
+.eclipse .intro section:is(.desktop,.phone),.eclipse .intro p,.eclipse small,.feature h2,.closing h2{color:#fffdf7;text-shadow:0 2px 6px #1a100d59,0 6px 36px #1c120c88}
+.eclipse .intro h1{font-size:min(10.3vw,15.2svh,192px);line-height:.91;letter-spacing:-.075em}
+.eclipse .intro h1 span{display:block}
+.eclipse .intro .phone h1{max-width:8em;margin:auto;text-wrap:balance}
+.eclipse .intro p{font-weight:500;margin:1.2em auto}
+.eclipse .intro small{font-weight:550;text-shadow:0 1px 5px #090500,0 0 16px #0e0601}
+.eclipse .intro .cta,.eclipse .intro .phone .cta,.eclipse .closing .cta{background:#fffcf4;color:#211a12;text-shadow:none;box-shadow:0 3px 18px #17090326}
+.eclipse .try,.eclipse.enhanced .intro .actions .cta,.strip,.questions,.demo-controls button{
+  background:linear-gradient(130deg,#fffbef19,transparent 55%),#19130988;
+  border:1px solid #fff8e854;box-shadow:inset 0 1px #fffcee2b,0 6px 30px #1a0c0326;
+  backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);
+  color:#fffdf8;text-shadow:none
+}
+.eclipse .actions .try span{color:inherit}
+.eclipse .actions button:hover,.eclipse .cta:hover{background:#fff;color:#211a12}
+.more{padding-top:32svh}
+.feature{position:relative;isolation:isolate}
+/* Feather the background beyond the devices, keeping the UI itself crisp. */
+.feature::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  width:100vw;
+  left:50%;
+  transform:translateX(-50%);
+  inset-block:-30svh;
+  background:rgba(23,16,11,.48);
+  -webkit-mask-image:linear-gradient(transparent, #000 27%, #000 73%, transparent);
+  mask-image:linear-gradient(transparent, #000 27%, #000 73%, transparent);
+}
+.eclipse .stage::before{content:none}
+.eclipse .mac-window{box-shadow:0 10px 32px #160d083d,0 28px 90px #120b064d,inset 0 0 0 1px #fff4dd24}
+.eclipse .handset{box-shadow:0 0 0 1px #d3c4ad66,0 0 0 3px #28242099,0 12px 35px #160d0844,0 30px 90px #120b064d}
+.closing:before{content:'';position:absolute;inset:-20% 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#160f09a1 15%,transparent 70%)}
+.feature h2{letter-spacing:-.06em}
+.strip{padding:5px;border-radius:50px}
+.strip button{padding:.72em 1.5em;border-radius:50px;color:white}
+.strip button[aria-selected=true]{background:#fffaf0;color:#201b16;box-shadow:none}
+.panel>p{color:white;text-shadow:0 1px 5px #080500,0 1px 18px #100700;font-weight:500}
+.demo-controls button{border-radius:40px;padding-inline:20px}
+.questions{margin:50svh auto 42svh;padding:clamp(28px,5vw,76px);background-color:#1a130bc2;border-radius:38px}
+.questions h2{font-size:clamp(40px,5.6vw,86px)}
+.questions details p{color:#f6f1e7}
+.closing{position:relative;isolation:isolate;padding:14svh 0 23svh}
+.closing .cta+a{color:white;text-shadow:0 1px 6px black}
+.eclipse footer{color:white}
+@media(max-width:670px){
+  .eclipse .intro h1{font-size:11.65vw;max-width:7.5em;margin:auto;text-wrap:balance;line-height:.97}
+  .eclipse .intro .phone h1{font-size:15.2vw}
+  .eclipse .sky{min-height:580px;background:radial-gradient(ellipse 96% 43% at 50% 50%,#180e07a8,transparent)}
+  .strip button{padding:10px 2.6vw}
+  .questions{width:92%;border-radius:25px;padding:30px 20px}
+  .questions summary{font-size:18px}
+  .more{padding-top:36svh}
+  .questions{margin-block:48svh}
+}
+@media(prefers-reduced-motion:reduce){#painting{transition:none}}
+
+@media(min-aspect-ratio: 17/10){
+  .more{padding-top:43svh}
+  .questions{margin-block:56svh}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro,.strip,.questions,.closing{scroll-behavior:auto}
+}

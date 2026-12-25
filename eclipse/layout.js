@@ -522,23 +522,9 @@ function syncPage(){
   else if(location.hash.endsWith('demo'))prepareDemo(active)
 }
 compact.addEventListener('change',()=>{if(mac.prepared)render(mac)})
-if('IntersectionObserver' in window){
-  const near=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      if(!entry.isIntersecting)continue
-      prepareDemo(mac.section.contains(entry.target)?mac:phone)
-      near.unobserve(entry.target)
-    }
-  })
-  for(const view of [mac,phone]){
-    near.observe(view.section.querySelector('.panel'))
-    view.section.addEventListener('focusin',()=>prepareDemo(view),{once:true})
-  }
-}else{
-  prepareDemo(mac)
-  prepareDemo(phone)
-}
-if(location.hash.endsWith('demo'))prepareDemo(isPhone()?phone:mac)
+// Establish the scroll range before the painting starts moving.
+prepareDemo(mac)
+prepareDemo(phone)
 
 // A phone can't run the Mac installer. Offer a portable release link and keep
 // the direct ZIP available, including when scripting or sharing is disabled.
