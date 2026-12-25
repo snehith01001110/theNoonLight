@@ -5,6 +5,14 @@ body{background:#060503;color:#e8e2d8;font:400 1rem/1.65 Inter,system-ui,sans-se
 .wrap{max-width:45rem;width:88%;margin:auto}
 header,footer div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1em}
 header{padding:2rem 0}
+.home{display:flex;align-items:center;gap:8px;text-decoration:none}
+.beta{padding:.35em .55em;border-radius:.45em;background:#ffe4b6;color:#35230e;font:700 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:400px){
+  header{font-size:.875rem;gap:.65rem}
+  .home img{width:76px;height:auto}
+  .beta{font-size:9px}
+  header nav{gap:.65rem}
+}
 nav{display:flex;gap:1rem}
 a{color:#ffd48f;text-underline-offset:.25em;overflow-wrap:anywhere}
 h1,h2{color:#fff4df;letter-spacing:-.05em;line-height:1.14;margin:1.5em 0 .65em}

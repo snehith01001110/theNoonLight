@@ -53,7 +53,9 @@ a{color:inherit;text-decoration:none}
 a:hover{color:var(--gold)}
 header,footer{width:90%;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 header{height:clamp(84px,11svh,158px)}
+.logo{position:relative;display:flex;align-items:center}
 .logo img{display:block;height:auto;width:clamp(94px,8.4vw,150px)}
+.beta{position:absolute;left:calc(100% + .7em);padding:.35em .55em;border-radius:.45em;background:#ffe4b6;color:#35230e;font:700 clamp(9px,1.5vw,11px)/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-shadow:none}
 nav,footer div{display:flex;gap:clamp(18px,2.5vw,60px)}
 nav:last-child,footer div{justify-self:end}
 nav:first-child a{position:relative;padding:10px 0}
@@ -224,7 +226,7 @@ footer>a:nth-child(n+2){justify-self:end}
 <div class="sky">
 <header>
 <nav aria-label="Platform"><a href="/" data-platform="mac">Mac</a><a href="/iphone/" data-platform="iphone">iPhone</a></nav>
-<a class="logo" href="/"><img src="/logo.svg" width="1134" height="256" alt="Noon home"></a>
+<a class="logo" href="/" aria-label="Noon Beta home"><img src="/logo.svg" width="1134" height="256" alt="Noon"><span class="beta">Beta</span></a>
 <nav aria-label="Resources"><a href="https://github.com/snehith01001110/noon">GitHub ↗</a></nav>
 </header>
 
