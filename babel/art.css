@@ -9,6 +9,18 @@ header,footer{box-sizing:border-box;padding-inline:max(0px,env(safe-area-inset-l
 body.eclipse{color:#fffdf6;--gold:#ffe4b6;isolation:isolate}
 /* A separate fixed dimming layer makes Safari fill its translucent bars with a solid color. */
 .scenery{position:fixed;inset:0;width:100%;height:100%;height:100lvh;pointer-events:none;z-index:-2}
+/* Safari can draw its controls beyond the large viewport. Give the painting
+   and its shading extra room there, even when safe-area insets report zero. */
+@supports (-webkit-touch-callout:none) and (height:100lvh){
+  @media (display-mode:browser){
+    .scenery{
+      --above:max(76px,env(safe-area-inset-top));
+      --below:max(76px,env(safe-area-inset-bottom));
+      top:calc(0px - var(--above));
+      height:calc(100lvh + var(--above) + var(--below));
+    }
+  }
+}
 #painting,.veil{position:absolute;inset:0}
 /* Mirror the existing camera path so it pans right toward the same figures. */
 #painting{overflow:hidden;transform:scaleX(-1)}
