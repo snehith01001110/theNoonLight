@@ -1,5 +1,8 @@
 html,body{background:#2a251c}
-html{overscroll-behavior-y:none}
+html{overscroll-behavior-y:none;overflow-x:hidden}
+/* Scroll without visible bars. A classic bar also makes 100vw wider than the page. */
+*{scrollbar-width:none}
+::-webkit-scrollbar{display:none}
 header,footer{box-sizing:border-box;padding-inline:max(0px,env(safe-area-inset-left) - 5vw) max(0px,env(safe-area-inset-right) - 5vw)}
 .eclipse header{box-sizing:content-box;padding-top:env(safe-area-inset-top)}
 .eclipse footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}

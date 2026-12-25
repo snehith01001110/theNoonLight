@@ -1,4 +1,6 @@
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format('woff2');font-display:swap}
+html{scrollbar-width:none}
+::-webkit-scrollbar{display:none}
 body{background:#060503;color:#e8e2d8;font:400 1rem/1.65 Inter,system-ui,sans-serif;margin:0}
 .wrap{max-width:45rem;width:88%;margin:auto}
 header,footer div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1em}
