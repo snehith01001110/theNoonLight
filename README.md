@@ -21,6 +21,21 @@ The privacy page at `/privacy/` has its own stylesheet. Change its date
 when updating its wording. The `atlas/` and `beta/` routes redirect to the
 homepage. Keep the custom domain, robots file and sitemap at the root.
 
+## Painting performance
+
+The two entry points share `babel/art.css` and `babel/painting.js`.
+Bump both asset versions in `index.html` after changing them, then regenerate
+the iPhone page. Keep the lightweight WebP previews separate from the AVIF
+summit images. A cold visit should request one matching preview, the small
+full-painting fallback and one suitably sized summit on a typical phone.
+The remaining detail layer and tiles are fetched during scrolling.
+
+The mobile tile set covers only the portrait camera path at 17,408 pixels
+wide. When changing the path, test widths up to 70% of the viewport height
+on 3x phones (855–991 CSS pixels tall) for missing tiles. Other viewports
+use the original pyramid. Verify both routes at the top, demo and bottom,
+including reduced motion, rotation, and a browser without ScrollTimeline.
+
 ## Releases
 
 Mac downloads follow the latest public

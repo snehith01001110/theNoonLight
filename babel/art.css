@@ -1,8 +1,20 @@
 html,body{background:#2a251c}
+html{overscroll-behavior-y:none}
+header,footer{box-sizing:border-box;padding-inline:max(0px,env(safe-area-inset-left) - 5vw) max(0px,env(safe-area-inset-right) - 5vw)}
+.eclipse header{box-sizing:content-box;padding-top:env(safe-area-inset-top)}
+.eclipse footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}
 body.eclipse{color:#fffdf6;--gold:#ffe4b6;isolation:isolate}
-#painting,.veil{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+#painting,.veil{position:fixed;inset:0;width:100%;height:100%;height:100lvh;pointer-events:none;z-index:-2}
 /* Mirror the existing camera path so it pans right toward the same figures. */
-#painting{transform:scaleX(-1);opacity:0;transition:opacity .35s ease}
+#painting{overflow:hidden;transform:scaleX(-1)}
+.panorama{position:absolute;left:0;top:0;width:max(285vw,585lvh);aspect-ratio:30000/21952;transform:translate3d(calc(50vw - 50.5%),0,0);background:url(/babel/preview.webp) center top / 100% 100% no-repeat;will-change:transform}
+.panorama.exploring{background-image:url(/babel/detail.webp),url(/babel/preview.webp);background-size:64% auto,100% 100%;background-position:13.888889% bottom,center top}
+.panorama::before{content:"";position:absolute;left:32.5%;top:0;width:36%;aspect-ratio:2;background:url(/babel/landscape.webp) center/100% 100% no-repeat}
+@media(max-aspect-ratio:7/12){
+  .panorama::before{left:45.5%;width:10%;aspect-ratio:5/9;background-image:url(/babel/portrait.webp)}
+}
+.panorama img{position:absolute;display:block;max-width:none;opacity:0;transition:opacity .18s linear}
+.panorama img.ready{opacity:1}
 .veil{z-index:-1;background:linear-gradient(#150f09a1,transparent 26%,transparent 77%,#120c0663),#140d0617}
 .eclipse .sky:before,.eclipse .sky:after{display:none}
 .eclipse .sky{height:max(620px,100svh);background:radial-gradient(ellipse 76% 42% at 50% 52%,#160e08a6,transparent)}
@@ -66,7 +78,7 @@ header,footer{color:#fffef8;text-shadow:0 1px 5px #180c06}
   .more{padding-top:36svh}
   .questions{margin-block:48svh}
 }
-@media(prefers-reduced-motion:reduce){#painting{transition:none}}
+@media(prefers-reduced-motion:reduce){.panorama img{transition:none}}
 
 @media(min-aspect-ratio: 17/10){
   .more{padding-top:43svh}
