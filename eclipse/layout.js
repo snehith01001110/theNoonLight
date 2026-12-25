@@ -69,7 +69,7 @@ if(publishedRoutes){
       event.preventDefault()
       if(link.href!==location.href)history.pushState(null,'',link.href)
       syncPage()
-      window.scrollTo(0,0)
+      document.querySelector('.sky').scrollIntoView({behavior:'instant'})
     })
   }
   window.addEventListener('popstate',syncPage)

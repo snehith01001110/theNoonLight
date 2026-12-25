@@ -4,7 +4,15 @@
   const frame = document.querySelector('#painting')
   const scene = frame.firstElementChild
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const timeline = window.ScrollTimeline && new ScrollTimeline({source: document.documentElement})
+  const page = document.querySelector('.page')
+  const inset = CSS.supports('-webkit-touch-callout', 'none') &&
+    CSS.supports('height', '100dvh') && matchMedia('(display-mode: browser)').matches
+  if (inset) {
+    document.documentElement.classList.add('inset-page')
+    page.scrollIntoView({behavior: 'instant'})
+  }
+  const scroller = inset ? page : document.documentElement
+  const timeline = window.ScrollTimeline && new ScrollTimeline({source: scroller})
   const tiles = new Map()
   let width, height, artWidth, artHeight, level, tile, range, pending
   let previous = -1, start, end, fade
@@ -62,7 +70,8 @@
 
   function update() {
     pending = 0
-    const p = clamp(scrollY / range)
+    const scrollTop = scroller.scrollTop
+    const p = clamp(scrollTop / range)
     const here = view(p)
     // Keep the intermediate detail layer underneath the full-resolution tiles.
     // Only fetch it once the visitor starts exploring the painting.
@@ -70,7 +79,7 @@
     if (!timeline) {
       scene.style.transform = transform(here)
       if (fade) {
-        const amount = clamp(Math.min(scrollY - start, end - scrollY) / fade)
+        const amount = clamp(Math.min(scrollTop - start, end - scrollTop) / fade)
         frame.style.filter = amount ? 'blur(' + (8 * amount).toFixed(1) + 'px)' : ''
       }
     }
@@ -119,9 +128,9 @@
   function measure() {
     // Large viewport units stay stable while mobile browser chrome retracts.
     const w = frame.clientWidth, h = frame.clientHeight
-    const page = document.documentElement.scrollHeight
-    range = Math.max(1, page - innerHeight)
-    const target = reduced.matches ? Math.max(w, page * 30000 / 21952) : Math.max(w * 2.85, h * 5.85)
+    const pageHeight = scroller.scrollHeight
+    range = Math.max(1, pageHeight - scroller.clientHeight)
+    const target = reduced.matches ? Math.max(w, pageHeight * 30000 / 21952) : Math.max(w * 2.85, h * 5.85)
     const ratio = Math.min(devicePixelRatio, 3, 5120 / w)
     const nextLevel = Math.max(0, Math.min(5, Math.ceil(Math.log2(target * ratio / 937.5))))
     // Avoid jumping from 15k to the full 30k scan on 3x phones.
@@ -156,23 +165,30 @@
     const demo = [...document.querySelectorAll('.feature')].find(el => el.offsetHeight)
     if (!demo) return
     const box = demo.getBoundingClientRect()
-    start = box.top + scrollY - height
-    end = box.bottom + scrollY
-    fade = Math.min(height, box.height)
+    // Fade only while the demo intersects the visible foreground. The
+    // extra painting beyond Safari's controls isn't part of the demo.
+    const viewport = scroller.clientHeight
+    const top = box.top + scroller.scrollTop
+    start = top - viewport
+    end = top + box.height
+    fade = Math.min(viewport, box.height)
     frame.getAnimations().forEach(a => a.cancel())
     if (timeline) {
       const keys = [start, start + fade, end - fade, end].map((y,i) => ({
-        offset: clamp(y / range), filter: i === 1 || i === 2 ? 'blur(8px)' : 'blur(0px)', easing: 'ease-in-out'
+        offset: clamp(y / range), filter: i === 1 || i === 2 ? 'blur(8px)' : 'none', easing: 'ease-in-out'
       }))
       frame.animate(keys, {timeline, fill:'both'})
     }
   }
   const observer = new ResizeObserver(() => { measure(); soften() })
   observer.observe(frame)
-  observer.observe(document.body)
+  observer.observe(page)
+  observer.observe(document.querySelector('main'))
+  observer.observe(document.querySelector('footer'))
   document.querySelectorAll('.feature').forEach(el => observer.observe(el))
   reduced.addEventListener('change', measure)
-  window.addEventListener('scroll', schedule, {passive:true})
+  const scrollTarget = inset ? page : window
+  scrollTarget.addEventListener('scroll', schedule, {passive:true})
   window.addEventListener('resize', measure)
   measure()
 })()

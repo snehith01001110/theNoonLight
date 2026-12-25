@@ -7,23 +7,32 @@ header,footer{box-sizing:border-box;padding-inline:max(0px,env(safe-area-inset-l
 .eclipse header{box-sizing:content-box;padding-top:env(safe-area-inset-top)}
 .eclipse footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}
 body.eclipse{color:#fffdf6;--gold:#ffe4b6;isolation:isolate}
-/* A separate fixed dimming layer makes Safari fill its translucent bars with a solid color. */
-.scenery{position:fixed;inset:0;width:100%;height:100%;height:100lvh;pointer-events:none;z-index:-2}
-/* Safari can draw its controls beyond the large viewport. Give the painting
-   and its shading extra room there, even when safe-area insets report zero. */
-@supports (-webkit-touch-callout:none) and (height:100lvh){
-  @media (display-mode:browser){
-    .scenery{
-      --above:max(76px,env(safe-area-inset-top));
-      --below:max(76px,env(safe-area-inset-bottom));
-      top:calc(0px - var(--above));
-      height:calc(100lvh + var(--above) + var(--below));
-    }
-  }
+/* Mirror the camera path so it pans right toward the same figures. */
+#painting{
+  position:fixed;inset:0;height:100lvh;pointer-events:none;z-index:-2;
+  overflow:hidden;transform:scaleX(-1)
 }
-#painting,.veil{position:absolute;inset:0}
-/* Mirror the existing camera path so it pans right toward the same figures. */
-#painting{overflow:hidden;transform:scaleX(-1)}
+/* Only the foreground scrolls on iOS. The outer page has a single snap
+   point with painting above and below it for Safari's translucent controls. */
+.inset-page{
+  --above:max(76px,env(safe-area-inset-top));
+  --below:max(76px,env(safe-area-inset-bottom));
+  overflow:hidden;
+  scroll-snap-type:y mandatory;
+}
+.inset-page body{
+  position:relative;
+  padding-block:var(--above) var(--below);
+  min-height:calc(100lvh + var(--above) + var(--below));
+}
+.inset-page #painting{position:absolute;height:auto}
+.inset-page .page{
+  position:relative;
+  height:100dvh;
+  overflow:hidden auto;
+  overscroll-behavior-y:none;
+  scroll-snap-align:start;
+}
 .panorama{position:absolute;left:0;top:0;width:max(285vw,585lvh);aspect-ratio:30000/21952;transform:translate3d(calc(50vw - 50.5%),0,0);background:url(/babel/preview.webp) center top / 100% 100% no-repeat;will-change:transform}
 .panorama.exploring{background-image:url(/babel/detail.webp),url(/babel/preview.webp);background-size:64% auto,100% 100%;background-position:13.888889% bottom,center top}
 .panorama::before{content:"";position:absolute;left:32.5%;top:0;width:36%;aspect-ratio:2;background:url(/babel/landscape.webp) center/100% 100% no-repeat}
@@ -32,7 +41,6 @@ body.eclipse{color:#fffdf6;--gold:#ffe4b6;isolation:isolate}
 }
 .panorama img{position:absolute;display:block;max-width:none;opacity:0;transition:opacity .18s linear}
 .panorama img.ready{opacity:1}
-.veil{background:linear-gradient(#150f09a1,transparent 26%,transparent 77%,#120c0663),#140d0617}
 .eclipse .sky:before,.eclipse .sky:after{display:none}
 .eclipse .sky{height:max(620px,100svh);background:radial-gradient(ellipse 76% 42% at 50% 52%,#160e08a6,transparent)}
 header,footer{color:#fffef8;text-shadow:0 1px 5px #180c06}

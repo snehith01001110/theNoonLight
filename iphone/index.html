@@ -191,18 +191,16 @@ footer>a:nth-child(n+2){justify-self:end}
   .eclipse .sky{min-height:690px}
 }
 </style>
-<script src="/eclipse/layout.js?v=17" defer></script>
+<script src="/eclipse/layout.js?v=18" defer></script>
 <link rel="stylesheet" href="/eclipse/demos.css?v=16">
 <noscript><style>.try,.strip,.stage,.demo-note,.restart{display:none}.feature{min-height:0}.feature p[hidden]{display:block}</style></noscript>
-<link rel="stylesheet" href="/babel/art.css?v=8">
-<script defer src="/babel/painting.js?v=3"></script>
+<link rel="stylesheet" href="/babel/art.css?v=9">
+<script defer src="/babel/painting.js?v=4"></script>
 </head>
 <body data-routes class="eclipse on-iphone">
+<div id="painting" aria-hidden="true"><div class="panorama"></div></div>
+<div class="page">
 <span id="mac"></span><span id="iphone"></span>
-<div class="scenery" aria-hidden="true">
-  <div id="painting"><div class="panorama"></div></div>
-  <div class="veil"></div>
-</div>
 <main>
 <div class="sky">
 <header>
@@ -294,6 +292,7 @@ footer>a:nth-child(n+2){justify-self:end}
 <a href="/" data-platform="mac" class="desktop">Back to top ↑</a><a href="/iphone/" data-platform="iphone" class="phone">Back to top ↑</a>
 <div><a href="/privacy/">Privacy</a><a href="mailto:snehithn5@gmail.com?subject=Noon%20feedback">Feedback</a></div>
 </footer>
+</div>
 <dialog id="handoff" aria-labelledby="get-title">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h2 id="get-title">Get Noon for Mac</h2>
