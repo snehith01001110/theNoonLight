@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://thenoonlight.com/</loc></url>
-  <url><loc>https://thenoonlight.com/blog/</loc></url>
-  <url><loc>https://thenoonlight.com/blog/slow-terminal-over-ssh/</loc></url>
-  <url><loc>https://thenoonlight.com/blog/agents-dont-talk-to-each-other/</loc></url>
   <url><loc>https://thenoonlight.com/privacy/</loc></url>
+  <url><loc>https://thenoonlight.com/iphone/</loc></url>
 </urlset>

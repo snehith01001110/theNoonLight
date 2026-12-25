@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#070604">
+<title>Noon for iPhone — Reply to Claude Code and Codex remotely</title>
+<meta name="description" content="Follow coding agents running on your Mac from your iPhone. Check live terminals, answer questions and approve commands in Noon.">
+<link rel="canonical" href="https://thenoonlight.com/iphone/">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:site_name" content="Noon">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Noon for iPhone — Reply to Claude Code and Codex remotely">
+<meta property="og:description" content="Follow coding agents running on your Mac from your iPhone. Check live terminals, answer questions and approve commands in Noon.">
+<meta property="og:url" content="https://thenoonlight.com/iphone/">
+<meta property="og:image" content="https://thenoonlight.com/eclipse/iphone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Noon for iPhone — Reply from anywhere">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thenoonlight.com/eclipse/iphone.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "url": "https://thenoonlight.com/", "name": "Noon"}, {"@type": "SoftwareApplication", "name": "Noon for iPhone", "url": "https://thenoonlight.com/iphone/", "applicationCategory": "DeveloperApplication", "operatingSystem": "iOS", "description": "Follow coding agents running on your Mac from your iPhone. Check live terminals, answer questions and approve commands in Noon.", "license": "https://github.com/snehith01001110/noon/blob/main/LICENSE", "image": "https://thenoonlight.com/icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "installUrl": "https://github.com/snehith01001110/noon/blob/main/docs/PHONE.md#the-iphone-app", "softwareRequirements": "Noon running on a Mac. Build the iPhone app from source."}]}</script>
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/eclipse/space.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/eclipse/horizon.webp" fetchpriority="high" as="image" type="image/webp">
+<style>@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html{background:#060503;color-scheme:dark}
+body{margin:0;background:#050403 radial-gradient(ellipse at bottom,rgb(var(--tint)/.15),transparent 68%) center bottom / 100% clamp(350px,36vw,940px) no-repeat;--gold:#ffd48f;--tint:255 167 63;color:#fff4df;font:450 15px Inter,sans-serif;letter-spacing:-.025em}
+.sky{position:relative;isolation:isolate;height:max(620px,93svh)}
+.sky:before,.eclipse .sky:after{content:"";position:absolute;inset:0;z-index:-1;background:url(/eclipse/horizon.webp) center/ max(100%,125svh,900px) 100% no-repeat;mask-image:linear-gradient(black 84%,transparent)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--gold)}
+header,footer{width:90%;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+header{height:clamp(84px,11svh,158px)}
+.logo img{display:block;height:auto;width:clamp(94px,8.4vw,150px)}
+nav,footer div{display:flex;gap:clamp(18px,2.5vw,60px)}
+nav:last-child,footer div{justify-self:end}
+nav:first-child a{position:relative;padding:10px 0}
+body:not(.on-iphone,:has(#iphone:target,#iphone-demo:target)) nav:first-child a:first-child:after,
+body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) nav:first-child a:last-child:after{content:"";position:absolute;inset:auto 0 2px 0;height:1px;background:var(--gold)}
+@font-face{font-family:Space;src:url(/eclipse/space.woff2) format("woff2");font-weight:300 700;font-display:swap}
+.intro{position:absolute;top:33%;transform:translateY(-50%);width:100%;text-align:center}
+h1{margin:0;font:500 min(7.55vw,14svh,164px)/1.05 Space,sans-serif;letter-spacing:-.075em}
+.phone h1{font-size:min(9.5vw,15.6svh,185px)}
+.intro p{margin:clamp(22px,3.1svh,45px) auto;font:400 clamp(18px,min(1.62vw,2.6svh),30px)/1.42 Inter,sans-serif;letter-spacing:-.035em;color:#e8e2d8;text-wrap:balance;width:94%}
+.actions{display:flex;align-items:center;justify-content:center;gap:12px}
+.try{border:1px solid #ffffff4d;border-radius:40px;padding:0 22px;height:54px;background:#120e0a66;font:500 15px Inter;color:inherit;letter-spacing:inherit;cursor:pointer}
+.try span{margin-left:8px;color:var(--gold)}
+.try:hover{border-color:var(--gold)}
+.cta{font:inherit;cursor:pointer;border:none;display:inline-flex;gap:10px;align-items:center;justify-content:center;padding:0 27px;height:54px;border-radius:40px;background:#fff2d8;color:#15100b;font-weight:580;transition:box-shadow .3s}
+.cta:hover{background:white;box-shadow:0 0 35px #ffcf803d;color:black}
+svg{width:20px;height:20px}
+small{display:block;color:#d6cbbd;margin-top:15px;letter-spacing:0}
+small a:hover{text-decoration:underline;text-underline-offset:3px}
+footer{padding:40px 0;font-size:14px;color:#bdb5a9}
+body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)){--gold:#acdaff;--tint:96 174 255;color:#e2f2ff}
+.eclipse .sky:after{filter:hue-rotate(182deg) saturate(.7);opacity:0}
+body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .sky:after{opacity:1}
+.eclipse .intro .phone .cta,body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .more .cta{background:#dfedff}
+@media(max-width:670px){
+header{font-size:13px}
+.logo img{width:77px}
+nav{gap:13px}
+.sky{height:max(610px,93svh)}
+.intro{top: max(235px,34%)}
+h1{font-size:11.7vw;line-height:.99;text-wrap:balance}
+.phone h1{font-size:15.2vw}
+h1 span{display:block}
+.intro p{font-size:clamp(15px,4vw,19px);margin:22px auto 25px}
+.intro .desktop p{font-size:clamp(16px,4.2vw,19px)}
+.actions{gap:8px}
+.actions>*{font-size:13px;height:46px;padding:0 14px}
+.try span{margin-left:3px}
+.cta svg{width:17px}
+.intro small{font-size:clamp(11.5px,3.2vw,14px);word-spacing:.08em}
+.sky:before,.eclipse .sky:after{background-size:max(165%,750px) 100%;top:16%}
+footer{font-size:12px;row-gap:22px;padding:24px 0;grid-template-columns:auto auto}
+}
+@media(max-width:370px){
+header{font-size:12px}.logo img{width:66px}nav{gap:9px}
+.actions>*{font-size:12px;padding:0 10px}
+
+}
+@media(max-height:780px) and (min-width:671px){
+header{height:72px}
+.intro{top:34%}
+.intro p{margin:17px auto;font-size:17px}
+.actions>*{height:46px}
+}
+#mac,#iphone{position:absolute;top:0}
+body:not(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .phone,body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .desktop{display:none}
+
+/* Keep both intros centered on the same point as the horizon changes color. */
+.eclipse .sky{overflow:clip}
+.eclipse .intro{display:grid;align-items:center}
+#mac~main .sky .intro>section{display:block;grid-area:1/1;min-width:0}
+.eclipse .intro .desktop{color:#fff4df;--offset:-16px}
+.eclipse .intro .phone{color:#e2f2ff;--offset:16px}
+.eclipse .intro .desktop .cta{background:#fff2d8}
+.eclipse .intro .desktop .cta:hover{background:white}
+body:not(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .intro .phone,
+body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .intro .desktop{
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateX(var(--offset))
+}
+.eclipse nav:first-child{position:relative;width:fit-content}
+.eclipse nav:first-child a:after{display:none}
+.eclipse nav:first-child:after{
+  content:"";position:absolute;bottom:2px;height:1px;left:0;right:calc(100% - 1.95em);background:var(--gold)
+}
+.eclipse:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) nav:first-child:after{left:calc(100% - 3.15em);right:0}
+@media(prefers-reduced-motion:no-preference){
+  .ready .sky:after{transition:opacity .55s ease-in-out}
+  .ready header{transition:color .4s}
+  .ready nav:first-child:after{transition:left .36s cubic-bezier(.22,1,.36,1),right .36s cubic-bezier(.22,1,.36,1),background-color .36s}
+  .ready .intro>section{transition:opacity .3s ease-out .13s,transform .4s cubic-bezier(.22,1,.36,1) .13s}
+  .ready:not(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .intro .phone,
+  .ready:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .intro .desktop{
+    transition:opacity .13s ease-in,transform .15s ease-in,visibility 0s .13s
+  }
+}
+.feature,.questions{margin:auto;width:min(86%,1280px)}
+h2{font:500 clamp(52px,6.5vw,112px)/1.03 Space,sans-serif;letter-spacing:-.065em;margin:0}
+h2{margin-bottom:.65em;text-wrap:balance}
+details{border-top:1px solid #ffffff24}
+details:last-child{border-bottom:1px solid #ffffff24}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:1em;font:450 clamp(19px,1.8vw,30px)/1.3 Space,sans-serif;letter-spacing:-.04em;padding:1em 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font-weight:300;color:var(--gold)}
+details[open] summary:after{content:"−"}
+details p{font:400 clamp(15px,1.2vw,20px)/1.55 Inter,sans-serif;margin:-.45em 0 1.7em;color:#c0bdb7}
+.questions{width:min(86%,870px);padding:10vw 0 12vw}
+.questions h2{text-align:center}
+.closing{text-align:center;padding:5vw 0 9vw}
+.closing h2{font-size:clamp(40px,5.6vw,110px);margin-inline:4%}
+.closing .cta+a{display:block;margin:1.6em auto 0;width:fit-content;color:var(--gold)}
+.closing .cta+a:hover{text-decoration:underline}
+@media(max-width:760px){
+.questions{padding:60px 0 120px}
+.closing{padding:20px 0 70px}
+footer{grid-template-columns:1fr 1fr}
+footer div{grid-column:1/-1;justify-self:center}
+footer>a:nth-child(n+2){justify-self:end}
+}
+.questions a{text-decoration:underline;text-underline-offset:3px;color:var(--gold)}
+
+
+/* Phone visitors can try Noon before moving the download to a Mac. */
+:where(a,button,summary){touch-action:manipulation}
+@media(max-width:850px),(pointer:coarse){
+  header a,footer a,.closing .cta+a{display:flex;align-items:center;min-height:44px;min-width:44px}
+  nav:first-child a:first-child{justify-content:center;margin-inline:-8px}
+  .intro small a{display:inline-flex;align-items:center;min-height:44px}
+  .intro small{margin-top:3px}
+  .closing .cta+a{margin-top:.85em;justify-content:center}
+  footer{padding-block:18px max(18px,env(safe-area-inset-bottom));row-gap:4px;font-size:14px}
+  footer div{gap:30px}
+  .questions p{font-size:16px}
+  .eclipse.enhanced .actions .try{background:#fff2d8;color:#15100b;font-weight:600;border-color:transparent}
+  .eclipse.enhanced .actions .try span{color:inherit}
+  .eclipse.enhanced .phone .actions .try{background:#dfedff}
+  .eclipse.enhanced .intro .actions .cta{color:inherit;background:#120e0a66;border:1px solid #ffffff60}
+  .eclipse .actions>*{font-size:clamp(13px,3.75vw,16px);height:48px;padding-inline:clamp(12px,4vw,23px);gap:6px}
+  .eclipse .actions{gap:10px}
+}
+@media(max-width:370px){
+  .eclipse .actions>*{padding-inline:10px}
+  .eclipse .intro .phone p{font-size:14px}
+  .eclipse .intro small{letter-spacing:-.025em}
+}
+@media(max-width:670px) and (max-height:690px){
+  .eclipse .intro{top:max(217px,35%)}
+  .eclipse .intro p{margin:15px auto 19px}
+  .eclipse header{height:68px}
+  .eclipse .sky:before,.eclipse .sky:after{top:21%}
+}
+#handoff{width:min(90%,390px);padding:26px;text-align:center;background:#17130f;color:#fff4df;border:1px solid #57442e;border-radius:24px}
+#handoff::backdrop{background:#000b}
+#handoff h2{margin:22px 0 14px;font-size:34px}
+#handoff p{color:#d6cbbd;font-size:16px;line-height:1.45;margin:0 0 22px}
+#handoff button{cursor:pointer;border:0;font:inherit}
+#handoff form button{position:absolute;right:6px;top:4px;width:44px;height:44px;font-size:26px;background:none;color:inherit}
+#handoff .cta{width:100%;height:48px;margin-bottom:8px;font-weight:600}
+#handoff .cta[hidden]{display:none}
+#handoff .cta[data-copy]:not([hidden]){background:#332a21;color:#fff4df}
+#handoff input{font-size:16px;width:100%;padding:12px}
+#handoff a{display:block;padding:14px 0;color:var(--gold)}
+
+@media(min-width:450px) and (max-width:670px){
+  .eclipse .intro{top:max(245px,35%)}
+  .eclipse .phone h1{font-size:min(15.2vw,68px)}
+  .eclipse .desktop h1{font-size:min(11.7vw,65px)}
+  .eclipse .sky{min-height:690px}
+}
+</style>
+<script src="/eclipse/layout.js?v=15" defer></script>
+<link rel="stylesheet" href="/eclipse/demos.css?v=15">
+<noscript><style>.try,.strip,.stage,.demo-note,.restart{display:none}.feature{min-height:0}.feature p[hidden]{display:block}</style></noscript>
+</head>
+<body data-routes class="eclipse on-iphone">
+<span id="mac"></span><span id="iphone"></span>
+<main>
+<div class="sky">
+<header>
+<nav aria-label="Platform"><a href="/" data-platform="mac">Mac</a><a href="/iphone/" data-platform="iphone">iPhone</a></nav>
+<a class="logo" href="/"><img src="/logo.svg" width="1134" height="256" alt="Noon home"></a>
+<nav aria-label="Resources"><a href="https://github.com/snehith01001110/noon">GitHub ↗</a></nav>
+</header>
+
+<div class="intro">
+  <section class="desktop">
+    <h1>Bring your agents <span>together</span></h1>
+    <p>on one live map of your codebase.</p>
+    <div class="actions">
+      <a class="cta" href="https://github.com/snehith01001110/noon-releases/releases/latest/download/Noon.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M17.1 12.6c0-2.1 1.2-3.6 2.8-4.5-1.1-1.6-2.8-2.5-4.5-2.5-1.9-.2-3.4 1.1-4.4 1.1-1 0-2.3-1.1-3.9-1-2 .1-3.8 1.2-4.8 3-2 3.5-.5 8.6 1.5 11.5 1 1.4 2 2.9 3.5 2.8 1.4-.1 1.9-.9 3.7-.9s2.3.9 3.8.9c1.6 0 2.5-1.4 3.5-2.8 1.1-1.6 1.6-3.2 1.6-3.2s-2.8-1.1-2.8-4.4ZM15 3.8C15.9 2.7 16.5 1.3 16.4 0c-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.7 1.4.1 2.7-.7 3.6-1.8Z" transform="translate(1 0)"/></svg> Download for Mac</a>
+      <button class="try">Try the demo <span>↓</span></button>
+    </div>
+    <small><a href="https://github.com/snehith01001110/noon">Free and open source</a> · Apple silicon · macOS 27+</small>
+  </section>
+  <section class="phone">
+    <h1>Reply from anywhere.</h1>
+    <p>When Claude Code or Codex needs you,<br>open the same terminal on your iPhone.</p>
+    <div class="actions">
+      <a class="cta" href="https://github.com/snehith01001110/noon/archive/refs/heads/main.zip">Download iPhone source ↓</a>
+      <button class="try">Try the demo <span>↓</span></button>
+    </div>
+    <small>Free and open source · <a href="https://github.com/snehith01001110/noon/blob/main/docs/PHONE.md#the-iphone-app">Build with Xcode and Rust ↗</a></small>
+  </section>
+</div>
+</div>
+<div class="more desktop">
+  <section id="demo" class="feature" tabindex="-1" aria-label="Interactive Mac and iPhone demo">
+    <h2>All your repos. One view.</h2>
+    <div class="strip" aria-label="Mac features">
+      <button data-demo="map">Live map</button>
+      <button data-demo="editor">Code editor</button>
+      <button data-demo="changes">Review &amp; merge</button>
+    </div>
+    <div class="panel">
+      <p class="demo-note" aria-live="polite"></p>
+      <div class="stage" role="group" aria-label="Example project on Mac and iPhone"></div>
+    </div>
+    <noscript><p>Run Claude Code and Codex in parallel across repositories. See the file each agent last touched. Edit the code in Noon and merge each task when it’s ready.</p></noscript>
+  </section>
+  <section class="questions">
+    <h2>Before you start</h2>
+    <details><summary>Do I need another subscription?</summary><p>Noon is a free, open-source Mac editor. Use your existing Claude Code or Codex login. Your usual limits and charges still apply.</p></details>
+    <details><summary>Do I have to set up a branch for every agent?</summary><p>Noon creates a branch and workspace for each task. You can start the next one without stashing your work.</p></details>
+    <details><summary>What if two agents edit the same file?</summary><p>Their edits stay separate. Noon flags the overlap on the map and checks for conflicts before you merge.</p></details>
+    <details><summary>Can one agent change my app and API together?</summary><p>Yes. Add both repos to one task. You can merge the API first while you finish reviewing the app.</p></details>
+    <details><summary>Do I have to switch editors?</summary><p>Keep your editor or use Noon’s. Open a file from the map and edit it alongside the agent’s terminal.</p></details>
+  </section>
+  <section class="closing">
+    <h2>Bring your agents together.</h2>
+    <a class="cta" href="https://github.com/snehith01001110/noon-releases/releases/latest/download/Noon.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M17.1 12.6c0-2.1 1.2-3.6 2.8-4.5-1.1-1.6-2.8-2.5-4.5-2.5-1.9-.2-3.4 1.1-4.4 1.1-1 0-2.3-1.1-3.9-1-2 .1-3.8 1.2-4.8 3-2 3.5-.5 8.6 1.5 11.5 1 1.4 2 2.9 3.5 2.8 1.4-.1 1.9-.9 3.7-.9s2.3.9 3.8.9c1.6 0 2.5-1.4 3.5-2.8 1.1-1.6 1.6-3.2 1.6-3.2s-2.8-1.1-2.8-4.4ZM15 3.8C15.9 2.7 16.5 1.3 16.4 0c-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.7 1.4.1 2.7-.7 3.6-1.8Z" transform="translate(1 0)"/></svg> Download for Mac</a>
+    <a href="/iphone/" data-platform="iphone">See Noon for iPhone →</a>
+  </section>
+</div>
+<div class="more phone">
+  <section id="iphone-demo" class="feature" tabindex="-1" aria-label="Interactive iPhone demo">
+    <h2>One agent needs you.</h2>
+    <div class="strip" aria-label="iPhone features">
+      <button data-demo="card">Lock Screen</button>
+      <button data-demo="tasks">Tasks</button>
+      <button data-demo="terminal">Terminal</button>
+    </div>
+    <div class="panel">
+      <p class="demo-note" aria-live="polite"></p>
+      <div class="stage" role="group" aria-label="Example project on iPhone"></div>
+    </div>
+    <noscript><p>Open a task from your Lock Screen and reply in its live terminal.</p></noscript>
+  </section>
+  <section class="questions">
+    <h2>Before you start</h2>
+    <details><summary>Can I use Noon away from my Wi-Fi?</summary><p>Yes, including over cellular. Pair once by scanning the code in Noon’s iPhone settings on your Mac.</p></details>
+    <details><summary>What happens if my Mac sleeps?</summary><p>Your phone disconnects until the Mac wakes and Noon is open. You can keep a plugged-in Mac awake in Noon’s settings.</p></details>
+    <details><summary>Can I start or merge tasks on my phone?</summary><p>Start and merge on your Mac. On iPhone, follow live output, answer questions and approve commands in running tasks.</p></details>
+    <details><summary>Will task names show on my Lock Screen?</summary><p>You can hide names in Privacy Mode and require Face ID or your device passcode to open Noon.</p></details>
+    <details><summary>Can I get it on the App Store?</summary><p>For now, <a href="https://github.com/snehith01001110/noon/blob/main/docs/PHONE.md#the-iphone-app">build the iPhone app from source</a>. Alerts and Live Activities require <a href="https://github.com/snehith01001110/noon/tree/main/deploy/push">a push server</a> for your app’s bundle ID.</p></details>
+  </section>
+  <section class="closing">
+    <h2>Pair with your Mac.</h2>
+    <a class="cta" href="https://github.com/snehith01001110/noon/archive/refs/heads/main.zip">Download iPhone source ↓</a>
+    <a href="/" data-platform="mac">Get Noon for Mac →</a>
+  </section>
+</div>
+</main>
+<footer>
+<a href="https://github.com/snehith01001110/noon-releases/releases/latest">Release notes ↗</a>
+<a href="/" data-platform="mac" class="desktop">Back to top ↑</a><a href="/iphone/" data-platform="iphone" class="phone">Back to top ↑</a>
+<div><a href="/privacy/">Privacy</a><a href="mailto:snehithn5@gmail.com?subject=Noon%20feedback">Feedback</a></div>
+</footer>
+<dialog id="handoff" aria-labelledby="get-title">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="get-title">Get Noon for Mac</h2>
+  <p>Open the release page on your Mac to download Noon.</p>
+  <button class="cta" data-share hidden>Share link</button>
+  <button class="cta" data-copy>Copy link</button>
+  <input aria-label="Release page link" readonly hidden>
+  <a class="direct">Download Mac ZIP here ↓</a>
+</dialog>
+</body>
+</html>

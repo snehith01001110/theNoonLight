@@ -1,47 +1,36 @@
 # thenoonlight.com
 
-The page for **Noon**, a Mac app that runs coding agents side by side
-(Claude Code and Codex) and shows where they're working. Hosted on GitHub
-Pages from this repository's `main` branch.
+GitHub Pages publishes the repository root from `main`. The Mac page at
+`/` and the iPhone page at `/iphone/` share their layout and interactive
+examples. Both pages are readable without JavaScript.
 
-- `index.html`, `style.css`, `demos.js`: the page and its interactive
-  illustrations (no framework, no build step).
-- Colours: the noonlight theme
-  ([snehithnayak.github.io/themes](https://github.com/snehith01001110/snehithnayak.github.io/tree/main/themes)),
-  as tokens at the top of `style.css`. The three agents are the theme's aqua,
-  pink and green (`COLORS` in `demos.js`); amber is kept for approvals.
-- `fonts/`: Bricolage Grotesque (headlines), Inter (text) and Martian Mono
-  (labels and buttons), self-hosted (Google Fonts' latin subsets, SIL OFL in
-  `fonts/OFL-*.txt`), so the page loads nothing from other sites.
-- `icon.png`, `favicon.svg`, `favicon.png`, `favicon.ico`, `logo.svg`: Noon's
-  logo, drawn by `scripts/render-brand.swift` in the app's repository (pass it
-  this folder); its `docs/BRAND.md` is the brand guide. Don't edit them by hand.
-- `grain.png`, `og.png`: images. `og.png` (the link preview) is made by `python3 tools/make-og.py` (Pillow,
-  macOS fonts); after regenerating it, bump the `?v=` on `og:image` and
-  `twitter:image`.
-- `robots.txt`, `sitemap.xml`: for search engines.
-- `counter.js`: the tagline's agent counter. With Reduce Motion or no
-  JavaScript the tagline simply reads in full.
-- `blog/`: the blog, "Design notes" (below). `blog/blog.css` is its reading
-  layout on top of `style.css`'s tokens; `blog/feed.xml` is its Atom feed.
-- `privacy/`: the privacy policy, linked from every footer and from Noon for
-  iPhone. Change its date with its words.
-- `atlas/`, `beta/`: redirects from old addresses to the home page.
-- `404.html`: shown for any other old address.
+## Updating the site
 
-The site offers public downloads of Noon. `data-downloads-enabled="true"`
-on the `<html>` element in `index.html` shows the download buttons, version,
-installation steps, Homebrew command, release notes and checksum, and hides
-beta messaging. Setting it to `"false"` instead offers beta contact by email.
-This switch works without JavaScript and controls only the website's
-presentation; GitHub releases retain their own access settings. Downloads
-come from the public [noon-releases](https://github.com/snehith01001110/noon-releases)
-repository, and the buttons point to its latest release.
+1. Edit `index.html` for the shared markup, Mac metadata and critical CSS.
+   Update iPhone metadata in `tools/build-iphone.py`. The demo styles and
+   behavior live in `eclipse/demos.css` and `eclipse/layout.js`. Bump the
+   asset query strings in the HTML when changing these files.
+2. Run `python3 -I tools/build-iphone.py` and commit both entry points.
+3. Run `python3 -I tools/check-site.py`. Preview from the repository root
+   with `python3 -m http.server 7070 --bind 127.0.0.1`. Test both routes,
+   resizing, browser history, the demo and the mobile download dialog.
 
-**For a new release,** update the version and SHA-256 in `index.html`: the
-line under the hero button, the footer's checksum, and `softwareVersion` in
-the JSON-LD. Update `version` and `sha256` in
-`tools/homebrew-noon/Casks/noon.rb` too, then publish the tap, the public
+The site serves Space Grotesk and Inter locally. The Mac and iPhone share
+images are `eclipse/mac.jpg` and `eclipse/iphone.jpg` at 1200 × 630.
+The privacy page at `/privacy/` has its own stylesheet. Change its date
+when updating its wording. The `atlas/` and `beta/` routes redirect to the
+homepage. Keep the custom domain, robots file and sitemap at the root.
+
+## Releases
+
+Mac downloads follow the latest public
+[Noon release](https://github.com/snehith01001110/noon-releases).
+Verify the ZIP and checksum on each release. The iPhone link currently
+downloads the source archive. Update the links, FAQ and application metadata
+when iPhone distribution changes.
+
+For a new Mac release, update the version and SHA-256 in
+`tools/homebrew-noon/Casks/noon.rb`, then publish the tap, the public
 repository [homebrew-noon](https://github.com/snehith01001110/homebrew-noon):
 `git subtree split --prefix tools/homebrew-noon -b tap-split && git push
 https://github.com/snehith01001110/homebrew-noon.git tap-split:main && git
@@ -56,27 +45,3 @@ the two cask files are identical and name the published ZIP's exact checksum.
 Earlier projects that lived here (/universe, the old /beta map, /citizen, /paloma and the
 hub page) were taken down on October 27, 2026. They're in the history: the
 tag `archive/before-noon` is the last commit with all of them.
-
-## Writing a post
-
-A post is a folder, `blog/<slug>/`, holding `index.html` and `og.png`. No
-build step; every page loads only this site's files.
-
-1. Copy `tools/post-template.html` to `blog/<slug>/index.html` and fill every
-   `{{…}}`: the next number (`[02]`, …, two digits), title, description,
-   standfirst, slug, date (`2026-11-20` and "November 20, 2026"), minutes
-   (words ÷ 230), the article (each `h2` with an `id` and an
-   `<a class="anchor" href="#id">#</a>`), the references, and the previous and
-   next links (also add a "next" link to the post before it).
-   The "On this page" list beside a post (wide screens) is built by
-   `blog/blog.js` from the article's `h2`s; nothing to write. A table wider
-   than the text takes `class="table-scroll wide"`, a `<colgroup>` and a
-   `data-label` on each `<td>` (its column's name, shown on phones).
-   Figures are inline SVG with `role="img"`, `<title>`, `<desc>` and a
-   `<figcaption>`, using the colours in `style.css`.
-2. Add it at the top of `blog/index.html`'s list (after `<!-- POSTS -->`).
-3. Add an `<entry>` at the top of `blog/feed.xml` and set its `<updated>`.
-4. Add its address to `sitemap.xml`.
-5. `python3 tools/make-og.py --post <slug> "<title>" "[NN] Design notes"`.
-6. `python3 -I tools/check-site.py` must print `site ok`. Preview with
-   `python3 -m http.server 8080` and open `http://localhost:8080/blog/`.

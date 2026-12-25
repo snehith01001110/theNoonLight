@@ -1,260 +1,323 @@
 <!doctype html>
-<!-- Set data-downloads-enabled to "true" to restore public downloads. -->
-<html lang="en" data-downloads-enabled="true">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f0e0c">
-<meta name="color-scheme" content="dark">
-<title>Noon: run coding agents side by side on your Mac</title>
-<meta name="description" content="Noon runs Claude Code and Codex on your local projects, each task in its own workspace, with a live map of your code. Free for Apple silicon Macs.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#070604">
+<title>Noon for Mac — Run Claude Code and Codex in parallel</title>
+<meta name="description" content="Run Claude Code and Codex across Git repos in Noon, a free, open-source Mac editor. Follow agents on a live map, review changes and reply from your iPhone.">
 <link rel="canonical" href="https://thenoonlight.com/">
+<link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:site_name" content="Noon">
-<meta property="og:title" content="Noon: run coding agents side by side on your Mac">
-<meta property="og:description" content="Run coding agents side by side on your Mac, and see where all of them are working.">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Noon for Mac — Run Claude Code and Codex in parallel">
+<meta property="og:description" content="Follow coding agents across repos on one live map. Review changes on your Mac and reply from your iPhone.">
 <meta property="og:url" content="https://thenoonlight.com/">
-<meta property="og:image" content="https://thenoonlight.com/og.png?v=4">
+<meta property="og:image" content="https://thenoonlight.com/eclipse/mac.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Noon for Mac — Bring your agents together">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Noon: run coding agents side by side on your Mac">
-<meta name="twitter:description" content="Run coding agents side by side on your Mac, and see where all of them are working.">
-<meta name="twitter:image" content="https://thenoonlight.com/og.png?v=4">
-<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
-<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="alternate" type="application/atom+xml" title="Noon: Design notes" href="/blog/feed.xml">
-<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12">
-<script src="demos.js?v=5" defer></script>
-<script src="counter.js?v=5" defer></script>
+<meta name="twitter:image" content="https://thenoonlight.com/eclipse/mac.jpg">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "WebSite", "name": "Noon", "url": "https://thenoonlight.com/" },
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"WebSite","url":"https://thenoonlight.com/","name":"Noon"},
     {
-      "@type": "SoftwareApplication",
-      "name": "Noon",
-      "description": "Run coding agents side by side on your Mac, each task in its own workspace, with a live map of your code.",
-      "url": "https://thenoonlight.com/",
-      "image": "https://thenoonlight.com/icon.png",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "macOS 27 or later, Apple silicon",
-      "softwareVersion": "0.7.0",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "author": { "@type": "Person", "name": "Snehith Nayak" }
+      "@type":"SoftwareApplication",
+      "name":"Noon for Mac",
+      "url":"https://thenoonlight.com/",
+      "applicationCategory":"DeveloperApplication",
+      "operatingSystem":"macOS 27 or later, Apple silicon",
+      "description":"Run Claude Code and Codex in parallel across repositories, edit code and review Git changes.",
+      "downloadUrl":"https://github.com/snehith01001110/noon-releases/releases/latest/download/Noon.zip",
+      "license":"https://github.com/snehith01001110/noon/blob/main/LICENSE",
+      "image":"https://thenoonlight.com/icon.png",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
     }
   ]
 }
 </script>
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/eclipse/space.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/eclipse/horizon.webp" fetchpriority="high" as="image" type="image/webp">
+<style>@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html{background:#060503;color-scheme:dark}
+body{margin:0;background:#050403 radial-gradient(ellipse at bottom,rgb(var(--tint)/.15),transparent 68%) center bottom / 100% clamp(350px,36vw,940px) no-repeat;--gold:#ffd48f;--tint:255 167 63;color:#fff4df;font:450 15px Inter,sans-serif;letter-spacing:-.025em}
+.sky{position:relative;isolation:isolate;height:max(620px,93svh)}
+.sky:before,.eclipse .sky:after{content:"";position:absolute;inset:0;z-index:-1;background:url(/eclipse/horizon.webp) center/ max(100%,125svh,900px) 100% no-repeat;mask-image:linear-gradient(black 84%,transparent)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--gold)}
+header,footer{width:90%;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+header{height:clamp(84px,11svh,158px)}
+.logo img{display:block;height:auto;width:clamp(94px,8.4vw,150px)}
+nav,footer div{display:flex;gap:clamp(18px,2.5vw,60px)}
+nav:last-child,footer div{justify-self:end}
+nav:first-child a{position:relative;padding:10px 0}
+body:not(.on-iphone,:has(#iphone:target,#iphone-demo:target)) nav:first-child a:first-child:after,
+body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) nav:first-child a:last-child:after{content:"";position:absolute;inset:auto 0 2px 0;height:1px;background:var(--gold)}
+@font-face{font-family:Space;src:url(/eclipse/space.woff2) format("woff2");font-weight:300 700;font-display:swap}
+.intro{position:absolute;top:33%;transform:translateY(-50%);width:100%;text-align:center}
+h1{margin:0;font:500 min(7.55vw,14svh,164px)/1.05 Space,sans-serif;letter-spacing:-.075em}
+.phone h1{font-size:min(9.5vw,15.6svh,185px)}
+.intro p{margin:clamp(22px,3.1svh,45px) auto;font:400 clamp(18px,min(1.62vw,2.6svh),30px)/1.42 Inter,sans-serif;letter-spacing:-.035em;color:#e8e2d8;text-wrap:balance;width:94%}
+.actions{display:flex;align-items:center;justify-content:center;gap:12px}
+.try{border:1px solid #ffffff4d;border-radius:40px;padding:0 22px;height:54px;background:#120e0a66;font:500 15px Inter;color:inherit;letter-spacing:inherit;cursor:pointer}
+.try span{margin-left:8px;color:var(--gold)}
+.try:hover{border-color:var(--gold)}
+.cta{font:inherit;cursor:pointer;border:none;display:inline-flex;gap:10px;align-items:center;justify-content:center;padding:0 27px;height:54px;border-radius:40px;background:#fff2d8;color:#15100b;font-weight:580;transition:box-shadow .3s}
+.cta:hover{background:white;box-shadow:0 0 35px #ffcf803d;color:black}
+svg{width:20px;height:20px}
+small{display:block;color:#d6cbbd;margin-top:15px;letter-spacing:0}
+small a:hover{text-decoration:underline;text-underline-offset:3px}
+footer{padding:40px 0;font-size:14px;color:#bdb5a9}
+body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)){--gold:#acdaff;--tint:96 174 255;color:#e2f2ff}
+.eclipse .sky:after{filter:hue-rotate(182deg) saturate(.7);opacity:0}
+body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .sky:after{opacity:1}
+.eclipse .intro .phone .cta,body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .more .cta{background:#dfedff}
+@media(max-width:670px){
+header{font-size:13px}
+.logo img{width:77px}
+nav{gap:13px}
+.sky{height:max(610px,93svh)}
+.intro{top: max(235px,34%)}
+h1{font-size:11.7vw;line-height:.99;text-wrap:balance}
+.phone h1{font-size:15.2vw}
+h1 span{display:block}
+.intro p{font-size:clamp(15px,4vw,19px);margin:22px auto 25px}
+.intro .desktop p{font-size:clamp(16px,4.2vw,19px)}
+.actions{gap:8px}
+.actions>*{font-size:13px;height:46px;padding:0 14px}
+.try span{margin-left:3px}
+.cta svg{width:17px}
+.intro small{font-size:clamp(11.5px,3.2vw,14px);word-spacing:.08em}
+.sky:before,.eclipse .sky:after{background-size:max(165%,750px) 100%;top:16%}
+footer{font-size:12px;row-gap:22px;padding:24px 0;grid-template-columns:auto auto}
+}
+@media(max-width:370px){
+header{font-size:12px}.logo img{width:66px}nav{gap:9px}
+.actions>*{font-size:12px;padding:0 10px}
+
+}
+@media(max-height:780px) and (min-width:671px){
+header{height:72px}
+.intro{top:34%}
+.intro p{margin:17px auto;font-size:17px}
+.actions>*{height:46px}
+}
+#mac,#iphone{position:absolute;top:0}
+body:not(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .phone,body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .desktop{display:none}
+
+/* Keep both intros centered on the same point as the horizon changes color. */
+.eclipse .sky{overflow:clip}
+.eclipse .intro{display:grid;align-items:center}
+#mac~main .sky .intro>section{display:block;grid-area:1/1;min-width:0}
+.eclipse .intro .desktop{color:#fff4df;--offset:-16px}
+.eclipse .intro .phone{color:#e2f2ff;--offset:16px}
+.eclipse .intro .desktop .cta{background:#fff2d8}
+.eclipse .intro .desktop .cta:hover{background:white}
+body:not(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .intro .phone,
+body:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .intro .desktop{
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateX(var(--offset))
+}
+.eclipse nav:first-child{position:relative;width:fit-content}
+.eclipse nav:first-child a:after{display:none}
+.eclipse nav:first-child:after{
+  content:"";position:absolute;bottom:2px;height:1px;left:0;right:calc(100% - 1.95em);background:var(--gold)
+}
+.eclipse:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) nav:first-child:after{left:calc(100% - 3.15em);right:0}
+@media(prefers-reduced-motion:no-preference){
+  .ready .sky:after{transition:opacity .55s ease-in-out}
+  .ready header{transition:color .4s}
+  .ready nav:first-child:after{transition:left .36s cubic-bezier(.22,1,.36,1),right .36s cubic-bezier(.22,1,.36,1),background-color .36s}
+  .ready .intro>section{transition:opacity .3s ease-out .13s,transform .4s cubic-bezier(.22,1,.36,1) .13s}
+  .ready:not(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .intro .phone,
+  .ready:is(.on-iphone,:has(#iphone:target,#iphone-demo:target)) .intro .desktop{
+    transition:opacity .13s ease-in,transform .15s ease-in,visibility 0s .13s
+  }
+}
+.feature,.questions{margin:auto;width:min(86%,1280px)}
+h2{font:500 clamp(52px,6.5vw,112px)/1.03 Space,sans-serif;letter-spacing:-.065em;margin:0}
+h2{margin-bottom:.65em;text-wrap:balance}
+details{border-top:1px solid #ffffff24}
+details:last-child{border-bottom:1px solid #ffffff24}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:1em;font:450 clamp(19px,1.8vw,30px)/1.3 Space,sans-serif;letter-spacing:-.04em;padding:1em 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font-weight:300;color:var(--gold)}
+details[open] summary:after{content:"−"}
+details p{font:400 clamp(15px,1.2vw,20px)/1.55 Inter,sans-serif;margin:-.45em 0 1.7em;color:#c0bdb7}
+.questions{width:min(86%,870px);padding:10vw 0 12vw}
+.questions h2{text-align:center}
+.closing{text-align:center;padding:5vw 0 9vw}
+.closing h2{font-size:clamp(40px,5.6vw,110px);margin-inline:4%}
+.closing .cta+a{display:block;margin:1.6em auto 0;width:fit-content;color:var(--gold)}
+.closing .cta+a:hover{text-decoration:underline}
+@media(max-width:760px){
+.questions{padding:60px 0 120px}
+.closing{padding:20px 0 70px}
+footer{grid-template-columns:1fr 1fr}
+footer div{grid-column:1/-1;justify-self:center}
+footer>a:nth-child(n+2){justify-self:end}
+}
+.questions a{text-decoration:underline;text-underline-offset:3px;color:var(--gold)}
+
+
+/* Phone visitors can try Noon before moving the download to a Mac. */
+:where(a,button,summary){touch-action:manipulation}
+@media(max-width:850px),(pointer:coarse){
+  header a,footer a,.closing .cta+a{display:flex;align-items:center;min-height:44px;min-width:44px}
+  nav:first-child a:first-child{justify-content:center;margin-inline:-8px}
+  .intro small a{display:inline-flex;align-items:center;min-height:44px}
+  .intro small{margin-top:3px}
+  .closing .cta+a{margin-top:.85em;justify-content:center}
+  footer{padding-block:18px max(18px,env(safe-area-inset-bottom));row-gap:4px;font-size:14px}
+  footer div{gap:30px}
+  .questions p{font-size:16px}
+  .eclipse.enhanced .actions .try{background:#fff2d8;color:#15100b;font-weight:600;border-color:transparent}
+  .eclipse.enhanced .actions .try span{color:inherit}
+  .eclipse.enhanced .phone .actions .try{background:#dfedff}
+  .eclipse.enhanced .intro .actions .cta{color:inherit;background:#120e0a66;border:1px solid #ffffff60}
+  .eclipse .actions>*{font-size:clamp(13px,3.75vw,16px);height:48px;padding-inline:clamp(12px,4vw,23px);gap:6px}
+  .eclipse .actions{gap:10px}
+}
+@media(max-width:370px){
+  .eclipse .actions>*{padding-inline:10px}
+  .eclipse .intro .phone p{font-size:14px}
+  .eclipse .intro small{letter-spacing:-.025em}
+}
+@media(max-width:670px) and (max-height:690px){
+  .eclipse .intro{top:max(217px,35%)}
+  .eclipse .intro p{margin:15px auto 19px}
+  .eclipse header{height:68px}
+  .eclipse .sky:before,.eclipse .sky:after{top:21%}
+}
+#handoff{width:min(90%,390px);padding:26px;text-align:center;background:#17130f;color:#fff4df;border:1px solid #57442e;border-radius:24px}
+#handoff::backdrop{background:#000b}
+#handoff h2{margin:22px 0 14px;font-size:34px}
+#handoff p{color:#d6cbbd;font-size:16px;line-height:1.45;margin:0 0 22px}
+#handoff button{cursor:pointer;border:0;font:inherit}
+#handoff form button{position:absolute;right:6px;top:4px;width:44px;height:44px;font-size:26px;background:none;color:inherit}
+#handoff .cta{width:100%;height:48px;margin-bottom:8px;font-weight:600}
+#handoff .cta[hidden]{display:none}
+#handoff .cta[data-copy]:not([hidden]){background:#332a21;color:#fff4df}
+#handoff input{font-size:16px;width:100%;padding:12px}
+#handoff a{display:block;padding:14px 0;color:var(--gold)}
+
+@media(min-width:450px) and (max-width:670px){
+  .eclipse .intro{top:max(245px,35%)}
+  .eclipse .phone h1{font-size:min(15.2vw,68px)}
+  .eclipse .desktop h1{font-size:min(11.7vw,65px)}
+  .eclipse .sky{min-height:690px}
+}
+</style>
+<script src="/eclipse/layout.js?v=15" defer></script>
+<link rel="stylesheet" href="/eclipse/demos.css?v=15">
+<noscript><style>.try,.strip,.stage,.demo-note,.restart{display:none}.feature{min-height:0}.feature p[hidden]{display:block}</style></noscript>
 </head>
-<body>
-<main class="wrap">
-  <nav class="topnav" aria-label="Site">
-    <a href="/blog/">Blog</a>
-    <a href="mailto:snehithn5@gmail.com?subject=Noon%20feedback">Feedback</a>
-    <a href="https://github.com/snehith01001110/noon-releases/issues">Issues<span class="ext" aria-hidden="true">↗</span></a>
-    <a href="https://github.com/snehith01001110/noon-releases/releases">Releases<span class="ext" aria-hidden="true">↗</span></a>
-    <a href="https://github.com/snehith01001110/noon">Source<span class="ext" aria-hidden="true">↗</span></a>
-  </nav>
-  <section class="hero">
-    <p class="eye"><b>[00]</b>A Mac app for coding agents</p>
-    <h1><svg class="logo" viewBox="0 -8 1134 256" width="1134" height="256" role="img" aria-label="Noon"><title>Noon</title><path d="M20 240V131A111 111 0 0 1 242 131V240M322 120a105 105 0 1 0 210 0a105 105 0 1 0 -210 0M602 120a105 105 0 1 0 210 0a105 105 0 1 0 -210 0M892 240V131A111 111 0 0 1 1114 131V240" fill="none" stroke="#ebdbb2" stroke-width="40"/><circle cx="131" cy="120" r="60" fill="#d8a657"/></svg></h1>
-    <p class="sub">Run <span class="count"><svg class="inf" viewBox="0 0 100 50" role="img" aria-label="unlimited"><path class="base" pathLength="1" d="M50 25C62 10 90 6 90 25S62 40 50 25 10 6 10 25 38 40 50 25"/><path class="glint" pathLength="1" d="M50 25C62 10 90 6 90 25S62 40 50 25 10 6 10 25 38 40 50 25"/></svg></span> agents without breaking your codebase.</p>
-    <p class="lede">Noon runs Claude Code and Codex side by side, and its map shows where each one is working, what they share and what will collide.</p>
-    <div class="cta">
-      <a class="btn" data-download-only href="https://github.com/snehith01001110/noon-releases/releases/latest/download/Noon.zip">
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Download Mac Beta
-      </a>
-      <button class="btn alt send" data-download-only type="button" hidden>
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 10V2m0 0L4.5 5.5M8 2l3.5 3.5M3 9v4h10V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Send to my Mac
-      </button>
-      <div>
-        <p class="fine" data-download-only>Version 0.7.0 · macOS 27 or later on Apple silicon · <a class="notes" href="https://github.com/snehith01001110/noon-releases/releases/latest">Release notes</a></p>
-        <p class="fine">Free and open source under Apache-2.0 · <a class="notes" href="https://github.com/snehith01001110/noon">Source on GitHub</a></p>
-        <p class="works">Works with <b>Claude Code</b> and <b>Codex</b>, signed in with your own accounts</p>
-      </div>
-    </div>
-  </section>
+<body data-routes class="eclipse">
+<span id="mac"></span><span id="iphone"></span>
+<main>
+<div class="sky">
+<header>
+<nav aria-label="Platform"><a href="/" data-platform="mac">Mac</a><a href="/iphone/" data-platform="iphone">iPhone</a></nav>
+<a class="logo" href="/"><img src="/logo.svg" width="1134" height="256" alt="Noon home"></a>
+<nav aria-label="Resources"><a href="https://github.com/snehith01001110/noon">GitHub ↗</a></nav>
+</header>
 
-  <section class="block" aria-labelledby="h-map">
-    <div class="head">
-      <p class="eye"><b>[01]</b>Map</p>
-      <h2 id="h-map">Every agent on the map</h2>
-      <p>Each agent is shown at the file it last touched, on your project's own systems; two agents on one file show before their work collides.</p>
+<div class="intro">
+  <section class="desktop">
+    <h1>Bring your agents <span>together</span></h1>
+    <p>on one live map of your codebase.</p>
+    <div class="actions">
+      <a class="cta" href="https://github.com/snehith01001110/noon-releases/releases/latest/download/Noon.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M17.1 12.6c0-2.1 1.2-3.6 2.8-4.5-1.1-1.6-2.8-2.5-4.5-2.5-1.9-.2-3.4 1.1-4.4 1.1-1 0-2.3-1.1-3.9-1-2 .1-3.8 1.2-4.8 3-2 3.5-.5 8.6 1.5 11.5 1 1.4 2 2.9 3.5 2.8 1.4-.1 1.9-.9 3.7-.9s2.3.9 3.8.9c1.6 0 2.5-1.4 3.5-2.8 1.1-1.6 1.6-3.2 1.6-3.2s-2.8-1.1-2.8-4.4ZM15 3.8C15.9 2.7 16.5 1.3 16.4 0c-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.7 1.4.1 2.7-.7 3.6-1.8Z" transform="translate(1 0)"/></svg> Download for Mac</a>
+      <button class="try">Try the demo <span>↓</span></button>
     </div>
-    <div class="window demo" id="window">
-      <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>Noon — shop</span><em>Illustration</em></div>
-      <div class="win-body">
-        <div class="side">
-          <div class="label">Tasks</div>
-          <div id="tasks"></div>
-          <div class="changes">
-            <p class="ch-title"><span class="dot"></span><span id="ch-name"></span></p>
-            <pre class="status" id="status"></pre>
-            <div class="ask-box" id="ask" hidden><span id="ask-text"></span><button class="pill approve" id="approve" type="button">Approve</button></div>
-            <button class="pill merge" id="merge" type="button" hidden>Merge</button>
-          </div>
-        </div>
-        <div class="canvas">
-          <svg id="map" role="img" aria-label="A sample project's systems, with three agents moving between them"></svg>
-          <span class="hint">Point at a system · click a task</span>
-        </div>
-      </div>
-    </div>
+    <small><a href="https://github.com/snehith01001110/noon">Free and open source</a> · Apple silicon · macOS 27+</small>
   </section>
-
-  <section class="block" aria-labelledby="h-ws">
-    <div class="head">
-      <p class="eye"><b>[02]</b>Workspaces</p>
-      <h2 id="h-ws">A workspace per task</h2>
-      <p>Each task starts from a fresh checkout of your current commit, on its own branch, in about a second. Choose once what each task brings along (your <code>.env</code>, a setup command such as <code>npm ci</code>), and trust a project once so its agents don't ask in every new workspace.</p>
+  <section class="phone">
+    <h1>Reply from anywhere.</h1>
+    <p>When Claude Code or Codex needs you,<br>open the same terminal on your iPhone.</p>
+    <div class="actions">
+      <a class="cta" href="https://github.com/snehith01001110/noon/archive/refs/heads/main.zip">Download iPhone source ↓</a>
+      <button class="try">Try the demo <span>↓</span></button>
     </div>
-    <div class="panel ws demo" id="ws">
-      <div class="repo">
-        <p class="tree-head"><b>~/code/shop</b><span>main · 3f2a9c1</span></p>
-        <ul class="tree">
-          <li>src/</li>
-          <li>api/limits.ts <span class="mod" title="Uncommitted change">M</span></li>
-          <li class="ign">.env <i>ignored</i></li>
-          <li class="ign">node_modules/ <i>ignored</i></li>
-        </ul>
-        <button class="pill" id="ws-new" type="button">New task</button>
-      </div>
-      <div class="ws-arrow" aria-hidden="true"><span>checkout</span></div>
-      <ol class="copies" id="ws-copies" aria-label="Task workspaces"></ol>
-    </div>
-    <p class="hint below">Merged workspaces can free themselves after a few days, only when nothing in them is yours alone · running tasks are never touched</p>
+    <small>Free and open source · <a href="https://github.com/snehith01001110/noon/blob/main/docs/PHONE.md#the-iphone-app">Build with Xcode and Rust ↗</a></small>
   </section>
-
-  <section class="block" aria-labelledby="h-terms">
-    <div class="head">
-      <p class="eye"><b>[03]</b>Terminals</p>
-      <h2 id="h-terms">Several agents at once</h2>
-      <p>Answer one while the others keep working.</p>
+</div>
+</div>
+<div class="more desktop">
+  <section id="demo" class="feature" tabindex="-1" aria-label="Interactive Mac and iPhone demo">
+    <h2>All your repos. One view.</h2>
+    <div class="strip" aria-label="Mac features">
+      <button data-demo="map">Live map</button>
+      <button data-demo="editor">Code editor</button>
+      <button data-demo="changes">Review &amp; merge</button>
     </div>
-    <div class="terms demo" id="terms"></div>
-    <p class="hint below"><span class="on-mouse">Click</span><span class="on-touch">Tap</span> a terminal</p>
+    <div class="panel">
+      <p class="demo-note" aria-live="polite"></p>
+      <div class="stage" role="group" aria-label="Example project on Mac and iPhone"></div>
+    </div>
+    <noscript><p>Run Claude Code and Codex in parallel across repositories. See the file each agent last touched. Edit the code in Noon and merge each task when it’s ready.</p></noscript>
   </section>
-
-  <section class="block" aria-labelledby="h-git">
-    <div class="head">
-      <p class="eye"><b>[04]</b>Git</p>
-      <h2 id="h-git">Review, then merge in two clicks</h2>
-      <p>Read the whole change in one scroll, side by side when there's room. Commit and Merge… commits, checks and merges in one step; only commits merge, and nothing is pushed unless you ask.</p>
-    </div>
-    <div class="panel demo" id="git-panel">
-      <svg id="git" viewBox="0 0 640 240" role="img" aria-label="Each task's branch, merged into main when you choose"></svg>
-    </div>
-    <p class="hint below">Merge a finished task here or in the window above</p>
+  <section class="questions">
+    <h2>Before you start</h2>
+    <details><summary>Do I need another subscription?</summary><p>Noon is a free, open-source Mac editor. Use your existing Claude Code or Codex login. Your usual limits and charges still apply.</p></details>
+    <details><summary>Do I have to set up a branch for every agent?</summary><p>Noon creates a branch and workspace for each task. You can start the next one without stashing your work.</p></details>
+    <details><summary>What if two agents edit the same file?</summary><p>Their edits stay separate. Noon flags the overlap on the map and checks for conflicts before you merge.</p></details>
+    <details><summary>Can one agent change my app and API together?</summary><p>Yes. Add both repos to one task. You can merge the API first while you finish reviewing the app.</p></details>
+    <details><summary>Do I have to switch editors?</summary><p>Keep your editor or use Noon’s. Open a file from the map and edit it alongside the agent’s terminal.</p></details>
   </section>
-
-  <section class="block" aria-labelledby="h-more">
-    <div class="head">
-      <p class="eye"><b>[05]</b>More</p>
-      <h2 id="h-more">From a task to a pull request</h2>
-    </div>
-    <ul class="perks">
-      <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 8.5v7M18 15.5V9a3 3 0 0 0-3-3h-4m0 0 2.5-2.5M11 6l2.5 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pull requests</b><span>Push a branch with a readable name and open its pull request. No GitHub sign-in.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Cleans up after itself</b><span>Merged workspaces free themselves after the days you pick. Unsaved work is never touched.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m7 10 3 2.5L7 15M12.5 15H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Your Linux box</b><span>Run tasks on a Linux machine over your own <code>ssh</code>. Same map, same merge.</span></li>
-    </ul>
+  <section class="closing">
+    <h2>Bring your agents together.</h2>
+    <a class="cta" href="https://github.com/snehith01001110/noon-releases/releases/latest/download/Noon.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M17.1 12.6c0-2.1 1.2-3.6 2.8-4.5-1.1-1.6-2.8-2.5-4.5-2.5-1.9-.2-3.4 1.1-4.4 1.1-1 0-2.3-1.1-3.9-1-2 .1-3.8 1.2-4.8 3-2 3.5-.5 8.6 1.5 11.5 1 1.4 2 2.9 3.5 2.8 1.4-.1 1.9-.9 3.7-.9s2.3.9 3.8.9c1.6 0 2.5-1.4 3.5-2.8 1.1-1.6 1.6-3.2 1.6-3.2s-2.8-1.1-2.8-4.4ZM15 3.8C15.9 2.7 16.5 1.3 16.4 0c-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.7 1.4.1 2.7-.7 3.6-1.8Z" transform="translate(1 0)"/></svg> Download for Mac</a>
+    <a href="/iphone/" data-platform="iphone">See Noon for iPhone →</a>
   </section>
-
-  <section class="block" aria-labelledby="h-trust">
-    <div class="head">
-      <p class="eye"><b>[06]</b>Trust</p>
-      <h2 id="h-trust">Your Mac, your accounts</h2>
-      <p>Noon runs on your Mac and starts the agents you already use.</p>
+</div>
+<div class="more phone">
+  <section id="iphone-demo" class="feature" tabindex="-1" aria-label="Interactive iPhone demo">
+    <h2>One agent needs you.</h2>
+    <div class="strip" aria-label="iPhone features">
+      <button data-demo="card">Lock Screen</button>
+      <button data-demo="tasks">Tasks</button>
+      <button data-demo="terminal">Terminal</button>
     </div>
-    <ul class="ledger">
-      <li><b>Your agents</b><span>The Claude Code or Codex you installed, signed in as you.</span></li>
-      <li><b>No account</b><span>No sign-up, no analytics.</span></li>
-      <li><b>Notarized</b><span>Signed and notarized by Apple.<span data-download-only> The checksum is at the bottom of this page.</span></span></li>
-      <li><b>Nothing leaves</b><span>Branches are pushed and reports are sent only when you press the button.</span></li>
-      <li><b>Your prompts</b><span>Noon reads the title an agent gives its task, never your prompts or its replies.</span></li>
-    </ul>
+    <div class="panel">
+      <p class="demo-note" aria-live="polite"></p>
+      <div class="stage" role="group" aria-label="Example project on iPhone"></div>
+    </div>
+    <noscript><p>Open a task from your Lock Screen and reply in its live terminal.</p></noscript>
   </section>
-
-  <section class="block" aria-labelledby="h-faq">
-    <div class="head"><p class="eye"><b>[07]</b>Questions</p><h2 id="h-faq">Questions</h2></div>
-    <div class="faq">
-      <details>
-        <summary>How do I push, or open a pull request?</summary>
-        <p>From the task: Push Branch… pushes its branch under a readable name (never forced), and Open Pull Request opens your host's page for it in the browser (GitHub, GitLab or Bitbucket). Noon uses your own Git credentials and never signs in to your host. Or merge locally: Merge adds a merge commit with only the task's commits, running your repository's hooks as <code>git merge</code> would.</p>
-      </details>
-      <details>
-        <summary>Can I add a folder that does not use Git?</summary>
-        <p>Yes, on your Mac. Add your project folder and Noon offers to set up version control. Review the files, exclusions and Git identity, then choose Set Up and Add to create the first commit. Setup stays on that computer; no Git remote is added and nothing is pushed.</p>
-        <p>Choose a project folder, not an entire home folder, disk or protected system/account folder. Git and read/write access are required, and setup refuses folders containing more than 1,000,000 files and folders.</p>
-      </details>
-      <details>
-        <summary>Which agents does Noon work with?</summary>
-        <p>Claude Code, and Codex 0.160.0 or later. Noon shows their reads, edits and approval requests. Other command-line agents, such as Gemini CLI and OpenCode, can run in a task's terminal, and the map follows the files they write.</p>
-      </details>
-      <details>
-        <summary>Is a task's workspace a sandbox?</summary>
-        <p>No. A workspace is a Git worktree, a separate checkout of your project. An agent can reach any files its permission settings allow, so review its approval requests.</p>
-      </details>
-      <details>
-        <summary>Why macOS 27?</summary>
-        <p>Noon is built and tested on macOS 27 on Apple silicon, so that's what it claims today. It is built to run on macOS 14 and 15 too, and will say so once it has been tested there on real Macs.</p>
-      </details>
-      <details>
-        <summary>What else do I need?</summary>
-        <p>Git from Apple's Command Line Tools, which Noon offers to install, and Claude Code or Codex, installed and signed in. Noon's window needs at least 1120 × 720 points, and it has a dark appearance only.</p>
-      </details>
-      <details>
-        <summary>Is Noon open source?</summary>
-        <p>Yes. Noon's source is on <a href="https://github.com/snehith01001110/noon">GitHub</a> under the <a href="https://github.com/snehith01001110/noon/blob/main/LICENSE">Apache License 2.0</a>, free for personal or commercial work. Contributions are welcome.</p>
-      </details>
-    </div>
+  <section class="questions">
+    <h2>Before you start</h2>
+    <details><summary>Can I use Noon away from my Wi-Fi?</summary><p>Yes, including over cellular. Pair once by scanning the code in Noon’s iPhone settings on your Mac.</p></details>
+    <details><summary>What happens if my Mac sleeps?</summary><p>Your phone disconnects until the Mac wakes and Noon is open. You can keep a plugged-in Mac awake in Noon’s settings.</p></details>
+    <details><summary>Can I start or merge tasks on my phone?</summary><p>Start and merge on your Mac. On iPhone, follow live output, answer questions and approve commands in running tasks.</p></details>
+    <details><summary>Will task names show on my Lock Screen?</summary><p>You can hide names in Privacy Mode and require Face ID or your device passcode to open Noon.</p></details>
+    <details><summary>Can I get it on the App Store?</summary><p>For now, <a href="https://github.com/snehith01001110/noon/blob/main/docs/PHONE.md#the-iphone-app">build the iPhone app from source</a>. Alerts and Live Activities require <a href="https://github.com/snehith01001110/noon/tree/main/deploy/push">a push server</a> for your app’s bundle ID.</p></details>
   </section>
-
-  <section class="block" aria-labelledby="h-start">
-    <div class="head"><p class="eye"><b>[08]</b>Start</p><h2 id="h-start">Get started</h2></div>
-    <ul class="chips">
-      <li>Apple silicon</li><li>macOS 27+</li><li>Claude Code or Codex</li><li>Free and open source</li>
-    </ul>
-    <ol class="steps" data-download-only>
-      <li>Download Noon and open the ZIP.</li>
-      <li>Move Noon to your Applications folder, then open it.</li>
-      <li>Add your project folder, review version-control setup if needed, and start a task.</li>
-    </ol>
-    <div class="center">
-      <a class="btn" data-download-only href="https://github.com/snehith01001110/noon-releases/releases/latest/download/Noon.zip">
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Download Mac Beta
-      </a>
-      <p class="fine brew" data-download-only>or with Homebrew: <code>brew install --cask snehith01001110/noon/noon</code></p>
-      <p class="fine" data-download-only><a class="notes" href="https://github.com/snehith01001110/noon-releases/releases/latest">Release notes</a></p>
-    </div>
+  <section class="closing">
+    <h2>Pair with your Mac.</h2>
+    <a class="cta" href="https://github.com/snehith01001110/noon/archive/refs/heads/main.zip">Download iPhone source ↓</a>
+    <a href="/" data-platform="mac">Get Noon for Mac →</a>
   </section>
-
-  <footer>
-    <div class="f-row">
-      <a href="mailto:snehithn5@gmail.com">snehithn5@gmail.com</a>
-      <a href="https://github.com/snehith01001110/noon-releases/issues">Issues</a>
-      <a href="/blog/">Blog</a>
-      <a data-download-only href="https://github.com/snehith01001110/noon-releases/releases">Release notes</a>
-      <a href="https://github.com/snehith01001110/noon">Source</a>
-      <a href="https://github.com/snehith01001110/noon/blob/main/LICENSE">License</a>
-      <a href="/privacy/">Privacy</a>
-      <span>© 2026 Snehith Nayak</span>
-    </div>
-    <details data-download-only>
-      <summary>SHA-256 · version 0.7.0</summary>
-      <code>3e0e18466ab5ff471d6c96a7f88a259472098be6cb07beae68cb8c71555be587</code>
-    </details>
-    <p>Free and open source under the Apache License 2.0. Provided as is, without warranty of any kind. The agents you run have their own terms.</p>
-    <p>This page sets no cookies, runs no analytics and loads nothing from other sites.</p>
-  </footer>
+</div>
 </main>
+<footer>
+<a href="https://github.com/snehith01001110/noon-releases/releases/latest">Release notes ↗</a>
+<a href="/" data-platform="mac" class="desktop">Back to top ↑</a><a href="/iphone/" data-platform="iphone" class="phone">Back to top ↑</a>
+<div><a href="/privacy/">Privacy</a><a href="mailto:snehithn5@gmail.com?subject=Noon%20feedback">Feedback</a></div>
+</footer>
+<dialog id="handoff" aria-labelledby="get-title">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="get-title">Get Noon for Mac</h2>
+  <p>Open the release page on your Mac to download Noon.</p>
+  <button class="cta" data-share hidden>Share link</button>
+  <button class="cta" data-copy>Copy link</button>
+  <input aria-label="Release page link" readonly hidden>
+  <a class="direct">Download Mac ZIP here ↓</a>
+</dialog>
 </body>
 </html>

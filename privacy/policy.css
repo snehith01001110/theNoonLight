@@ -1,0 +1,14 @@
+@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format('woff2');font-display:swap}
+body{background:#060503;color:#e8e2d8;font:400 1rem/1.65 Inter,system-ui,sans-serif;margin:0}
+.wrap{max-width:45rem;width:88%;margin:auto}
+header,footer div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1em}
+header{padding:2rem 0}
+nav{display:flex;gap:1rem}
+a{color:#ffd48f;text-underline-offset:.25em;overflow-wrap:anywhere}
+h1,h2{color:#fff4df;letter-spacing:-.05em;line-height:1.14;margin:1.5em 0 .65em}
+h1{font-size:clamp(3rem,9vw,6rem);margin-top:.6em}
+h2{font-size:clamp(1.65rem,4vw,2.2rem)}
+ul{padding-left:1.2rem}
+li{margin:1em 0}
+.byline,footer{font-size:.9rem;color:#bdb5a9}
+footer{padding:4rem 0}
