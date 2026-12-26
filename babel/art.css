@@ -1,5 +1,7 @@
 html,body{background:#2a251c}
 html{overscroll-behavior-y:none;overflow-x:hidden}
+/* Expanding a demo or an FAQ answer should keep the scroll position. */
+html,.inset-page .page{overflow-anchor:none}
 /* Scroll without visible bars. A classic bar also makes 100vw wider than the page. */
 *{scrollbar-width:none}
 ::-webkit-scrollbar{display:none}

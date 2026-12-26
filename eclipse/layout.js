@@ -391,21 +391,11 @@ function setup(view){
   controls.className='demo-controls'
   controls.innerHTML='<button class="swap" hidden></button><button class="restart" hidden>↻ Replay demo</button>'
   panel.append(controls)
-  // On a short screen a device swap can leave the new controls above the viewport.
-  function revealStage(){
-    if(!compact.matches)return
-    const rect=stage.getBoundingClientRect()
-    if(rect.top < 0 || rect.bottom > innerHeight){
-      const target=rect.height>innerHeight?stage.querySelector('.keys,.confirm')||stage:stage
-      target.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
-    }
-  }
   controls.querySelector('.swap').onclick=()=>{
     mac.compactPhone=!mac.compactPhone
     mac.selected=null
     phone.tab='card'
     render(mac)
-    revealStage()
   }
   controls.querySelector('.restart').onclick=()=>{
     decision=null
@@ -428,7 +418,7 @@ function setup(view){
       const next={ArrowLeft:(i+buttons.length-1)%buttons.length,ArrowRight:(i+1)%buttons.length,Home:0,End:buttons.length-1}[e.key]
       if(next===undefined)return
       e.preventDefault()
-      buttons[next].focus()
+      buttons[next].focus({preventScroll:true})
       buttons[next].click()
     }
   })
@@ -452,7 +442,7 @@ function setup(view){
       e.preventDefault()
       const option=e.target.closest('.shell').querySelector(`[data-choice="${e.key==='ArrowUp'?'yes':'no'}"]`)
       option.click()
-      option.focus()
+      option.focus({preventScroll:true})
     }
     if(e.target.matches('.token')&&['Enter',' '].includes(e.key)){
       e.preventDefault()
@@ -505,7 +495,6 @@ function setup(view){
     }else return
     render(view)
     if(focus) stage.querySelector(focus)?.focus({preventScroll:true})
-    if(task!==undefined||open!==undefined||token!==undefined)revealStage()
   }
 }
 

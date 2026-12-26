@@ -16,7 +16,25 @@
   const tiles = new Map()
   let width, height, artWidth, artHeight, level, tile, range, pending
   let previous = -1, start, end, fade
+  let pivot, viewportWidth, viewportHeight, reducedPageHeight
+  let activeDemo, demoHeight
   const clamp = n => Math.max(0, Math.min(1, n))
+  function progress(y) {
+    if (!pivot) return clamp(y / range)
+    if (y <= pivot.y) return clamp(y / pivot.y) * pivot.p
+    return pivot.p + clamp((y - pivot.y) / (range - pivot.y)) * (1 - pivot.p)
+  }
+  function animateCamera() {
+    if (!timeline) return
+    scene.getAnimations().forEach(a => a.cancel())
+    const samples = Array.from({length: 101}, (_, i) => i / 100)
+    if (pivot) samples.push(pivot.y / range)
+    samples.sort((a, b) => a - b)
+    const keys = samples.map(offset => ({
+      offset, transform: transform(view(progress(offset * range)))
+    }))
+    scene.animate(keys, {timeline, fill:'both'})
+  }
   function view(p) {
     const t = clamp((p - .26) / .74)
     const center = reduced.matches ? .5 : .505 - .271 * t * t * (3 - 2 * t)
@@ -71,7 +89,7 @@
   function update() {
     pending = 0
     const scrollTop = scroller.scrollTop
-    const p = clamp(scrollTop / range)
+    const p = progress(scrollTop)
     const here = view(p)
     // Keep the intermediate detail layer underneath the full-resolution tiles.
     // Only fetch it once the visitor starts exploring the painting.
@@ -129,8 +147,24 @@
     // Large viewport units stay stable while mobile browser chrome retracts.
     const w = frame.clientWidth, h = frame.clientHeight
     const pageHeight = scroller.scrollHeight
-    range = Math.max(1, pageHeight - scroller.clientHeight)
-    const target = reduced.matches ? Math.max(w, pageHeight * 30000 / 21952) : Math.max(w * 2.85, h * 5.85)
+    const nextRange = Math.max(1, pageHeight - scroller.clientHeight)
+    const resized = viewportWidth !== scroller.clientWidth || viewportHeight !== scroller.clientHeight ||
+      w !== width || h !== height || motion !== reduced.matches
+    const rangeChanged = range !== nextRange
+    if (resized) {
+      viewportWidth = scroller.clientWidth
+      viewportHeight = scroller.clientHeight
+      reducedPageHeight = pageHeight
+      pivot = null
+      demoHeight = undefined
+    } else if (rangeChanged) {
+      // Keep the current camera position when interactive content changes the
+      // scroll range, while still reaching both ends of the painting.
+      const y = scroller.scrollTop
+      pivot = y > 0 && y < Math.min(range, nextRange) ? {y, p: progress(y)} : null
+    }
+    range = nextRange
+    const target = reduced.matches ? Math.max(w, reducedPageHeight * 30000 / 21952) : Math.max(w * 2.85, h * 5.85)
     const ratio = Math.min(devicePixelRatio, 3, 5120 / w)
     const nextLevel = Math.max(0, Math.min(5, Math.ceil(Math.log2(target * ratio / 937.5))))
     // Avoid jumping from 15k to the full 30k scan on 3x phones.
@@ -152,26 +186,25 @@
       scene.style.height = artHeight + 'px'
       scene.replaceChildren()
       tiles.clear()
-      scene.getAnimations().forEach(a => a.cancel())
-      if (timeline) {
-        // Native scroll timelines also run during asynchronous touch scrolling.
-        const keys = Array.from({length: 101}, (_, i) => ({transform: transform(view(i / 100))}))
-        scene.animate(keys, {timeline, fill: 'both'})
-      }
     }
+    if (resized || rangeChanged) animateCamera()
     schedule()
   }
   function soften() {
     const demo = [...document.querySelectorAll('.feature')].find(el => el.offsetHeight)
     if (!demo) return
     const box = demo.getBoundingClientRect()
+    if (demo !== activeDemo || demoHeight === undefined) {
+      activeDemo = demo
+      demoHeight = box.height
+    }
     // Fade only while the demo intersects the visible foreground. The
     // extra painting beyond Safari's controls isn't part of the demo.
     const viewport = scroller.clientHeight
     const top = box.top + scroller.scrollTop
     start = top - viewport
-    end = top + box.height
-    fade = Math.min(viewport, box.height)
+    end = top + demoHeight
+    fade = Math.min(viewport, demoHeight)
     frame.getAnimations().forEach(a => a.cancel())
     if (timeline) {
       const keys = [start, start + fade, end - fade, end].map((y,i) => ({
